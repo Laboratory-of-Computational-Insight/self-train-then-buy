@@ -1,0 +1,33 @@
+{
+  "target": "davidson",
+  "sources": [
+    "hateval",
+    "hatexplain"
+  ],
+  "seed": 44,
+  "source_sizes": {
+    "hateval": 2000,
+    "hatexplain": 7421
+  },
+  "method": "multi-source pooling (Antypas-style LODO)",
+  "pooled_full": {
+    "n_train": 9421,
+    "sec": 403.1,
+    "our_split": {
+      "auc": 0.6998652045703997,
+      "macro_f1": 0.6370955085758256,
+      "minority_recall": 0.6101895734597157,
+      "n": 1781
+    }
+  },
+  "pooled_matched": {
+    "n_train": 7421,
+    "sec": 317.1,
+    "our_split": {
+      "auc": 0.7016816551765998,
+      "macro_f1": 0.6392552909552114,
+      "minority_recall": 0.7037914691943128,
+      "n": 1781
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pair": "hateval_to_davidson",
+  "seed": 44,
+  "criterion": "random",
+  "method": "label-only AL, single-model LLM entropy acquisition, gold only",
+  "n_pool": 2671,
+  "budget_0": {
+    "our_split": {
+      "auc": 0.7032034778738234,
+      "macro_f1": 0.5551636338153192,
+      "minority_recall": 0.273696682464455,
+      "n": 1781
+    }
+  },
+  "by_budget": {
+    "200": {
+      "n_gold": 200,
+      "pos_rate_of_gold": 0.585,
+      "sec": 9.1,
+      "our_split": {
+        "auc": 0.7735183883221131,
+        "macro_f1": 0.7127920742488978,
+        "minority_recall": 0.6954976303317536,
+        "n": 1781
+      }
+    },
+    "1000": {
+      "n_gold": 1000,
+      "pos_rate_of_gold": 0.54,
+      "sec": 42.7,
+      "our_split": {
+        "auc": 0.9200787023221233,
+        "macro_f1": 0.8409277488502908,
+        "minority_recall": 0.816350710900474,
+        "n": 1781
+      }
+    },
+    "2000": {
+      "n_gold": 2000,
+      "pos_rate_of_gold": 0.528,
+      "sec": 85.4,
+      "our_split": {
+        "auc": 0.9683350867698158,
+        "macro_f1": 0.9015947109705444,
+        "minority_recall": 0.8625592417061612,
+        "n": 1781
+      }
+    }
+  }
+}

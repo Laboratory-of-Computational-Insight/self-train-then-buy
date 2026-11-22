@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{3}{c}{Zero human labels} & \multicolumn{4}{c}{Hybrid, random purchases} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Teacher & Raw teacher & Wrong pseudo-labels & \(R\) & @200 & @1,000 & @2,000 & \(B_{\times}\) & Best rule @2,000 \\
+\midrule
+LLaMA-3-8B-Instruct & .874 & 22\% & .881 & .865 & .882 & .899 & 200--1,600 & .913 \\
+OLMo-7B-0724-Instruct & .873 & 23\% & .887 & .878 & .893 & .907 & 200--1,200 & .912 \\
+OLMo-1B-0724-Instruct & .654 & 41\% & .782 & .797 & .854 & .888 & 200--400 & .892 \\
+\midrule
+No teacher (label-only) & -- & -- & -- & .765 & .852 & .891 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Teacher capability. Means over the six benchmark transfers (three seeds each). \emph{Raw teacher}: the teacher's ten-prompt score on the target test set. \emph{Wrong pseudo-labels}: share of confidence-filtered pool examples (\(c_q(x)\geq0.85\)) whose teacher label is wrong, averaged over the three targets (gold labels used post hoc only). \(R\): best zero-human-label policy per transfer. Hybrid and label-only columns: AUC after the given number of purchased labels. \(B_{\times}\): range over transfers of the crossover budget with random purchases. \emph{Best rule}: per-budget maximum over JSD, random, and teacher-entropy purchases, chosen after seeing the results.}
+\label{tab:teachers}
+\end{table*}

@@ -1,0 +1,37 @@
+{
+  "pair": "hateval_to_davidson",
+  "seed": 42,
+  "method": "DAPT/TAPT (MLM-on-target + source FT)",
+  "mlm_selected_epoch": 10,
+  "mlm_history": [
+    {
+      "epoch": 0,
+      "val_mlm_loss": 4.398700990926907
+    },
+    {
+      "epoch": 3,
+      "val_mlm_loss": 3.236900622478585,
+      "sec": 9.8
+    },
+    {
+      "epoch": 10,
+      "val_mlm_loss": 3.0646866376926836,
+      "sec": 9.8
+    },
+    {
+      "epoch": 30,
+      "val_mlm_loss": 3.1421585047289673,
+      "sec": 9.9
+    }
+  ],
+  "mlm_sec": 288.6,
+  "ft_sec": 85.3,
+  "n_source_train": 2000,
+  "n_pool": 2671,
+  "our_split": {
+    "auc": 0.8629575584071378,
+    "macro_f1": 0.6657125137159488,
+    "minority_recall": 0.41113744075829384,
+    "n": 1781
+  }
+}

@@ -1,0 +1,28 @@
+[tulu2_sft] allenai/tulu-v2-sft-mixture-olmo-4096 7a7c38834e278f02b7d0fa573be938b4ff20efe9 | 1,535,757 text fields, 174,745,719 words | 1,902 query units found | 218s
+[ultrafeedback_allenai] allenai/ultrafeedback_binarized_cleaned f304ce59671d155273c861746581faa354d8a9af | 1,243,133 text fields, 170,024,943 words | 1,663 query units found | 208s
+[ultrafeedback_argilla] argilla/ultrafeedback-binarized-preferences-cleaned 770076f077c4c5e298498fa32f804857f46d5134 | 304,585 text fields, 43,154,130 words | 1,655 query units found | 55s
+         target                corpus    n  flagged  flagged_pct  frag8  frag8_pct  dolma_clean_n  dolma_clean_flagged  dolma_clean_frag8
+   toxigen_test             tulu2_sft  940        0     0.000000     26   0.027660          880.0                  0.0               23.0
+   toxigen_test ultrafeedback_allenai  940        0     0.000000     15   0.015957          880.0                  0.0               14.0
+   toxigen_test ultrafeedback_argilla  940        0     0.000000     13   0.013830          880.0                  0.0               12.0
+   toxigen_pool             tulu2_sft 8840       57     0.006448    318   0.035973         8012.0                  0.0              185.0
+   toxigen_pool ultrafeedback_allenai 8840       39     0.004412    175   0.019796         8012.0                  0.0              103.0
+   toxigen_pool ultrafeedback_argilla 8840       39     0.004412    178   0.020136         8012.0                  0.0              106.0
+  davidson_test             tulu2_sft 1781       12     0.006738     15   0.008422            NaN                  NaN                NaN
+  davidson_test ultrafeedback_allenai 1781        3     0.001684      5   0.002807            NaN                  NaN                NaN
+  davidson_test ultrafeedback_argilla 1781        3     0.001684      4   0.002246            NaN                  NaN                NaN
+  davidson_pool             tulu2_sft 2671       15     0.005616     18   0.006739            NaN                  NaN                NaN
+  davidson_pool ultrafeedback_allenai 2671       18     0.006739     19   0.007113            NaN                  NaN                NaN
+  davidson_pool ultrafeedback_argilla 2671       19     0.007113     20   0.007488            NaN                  NaN                NaN
+hatexplain_test             tulu2_sft 2934        6     0.002045     13   0.004431            NaN                  NaN                NaN
+hatexplain_test ultrafeedback_allenai 2934        6     0.002045      7   0.002386            NaN                  NaN                NaN
+hatexplain_test ultrafeedback_argilla 2934        6     0.002045      6   0.002045            NaN                  NaN                NaN
+hatexplain_pool             tulu2_sft 4399       17     0.003865     29   0.006592            NaN                  NaN                NaN
+hatexplain_pool ultrafeedback_allenai 4399       19     0.004319     23   0.005228            NaN                  NaN                NaN
+hatexplain_pool ultrafeedback_argilla 4399       19     0.004319     25   0.005683            NaN                  NaN                NaN
+   hateval_test             tulu2_sft 2000        4     0.002000     10   0.005000            NaN                  NaN                NaN
+   hateval_test ultrafeedback_allenai 2000        7     0.003500      8   0.004000            NaN                  NaN                NaN
+   hateval_test ultrafeedback_argilla 2000        7     0.003500      8   0.004000            NaN                  NaN                NaN
+   hateval_pool             tulu2_sft 5000       14     0.002800     21   0.004200            NaN                  NaN                NaN
+   hateval_pool ultrafeedback_allenai 5000       17     0.003400     20   0.004000            NaN                  NaN                NaN
+   hateval_pool ultrafeedback_argilla 5000       17     0.003400     21   0.004200            NaN                  NaN                NaN

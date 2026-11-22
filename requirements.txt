@@ -1,0 +1,13 @@
+# Versions used for the paper (NVIDIA PyTorch 24.09 container, Python 3.10).
+# The analysis scripts (section 1 of the README) need only numpy, pandas, scikit-learn and scipy.
+numpy==1.24.4
+pandas==2.2.2
+scikit-learn==1.5.1
+scipy==1.14.0
+torch==2.5.0
+transformers==4.57.3
+tqdm
+pyarrow                 # ToxiGen parquet files, post-training overlap check
+huggingface_hub         # ToxiGen download, OLMo teachers
+# LLaMA-3 labelling additionally uses Meta's reference code (github.com/meta-llama/llama3)
+# and its dependencies (fairscale, fire, tiktoken).

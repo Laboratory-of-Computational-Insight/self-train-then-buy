@@ -1,0 +1,22 @@
+{
+  "n_sel": 4102,
+  "pseudo_acc": 0.7579229644076061,
+  "train_sec": 174.7,
+  "our_split": {
+    "auc": 0.760041030975497,
+    "macro_f1": 0.6825998736684645,
+    "minority_recall": 0.587378640776699,
+    "n": 2000
+  },
+  "official_split": {
+    "auc": 0.6782428778686362,
+    "macro_f1": 0.5788159399167372,
+    "minority_recall": 0.7650224215246637,
+    "n": 2747
+  },
+  "pair": "hatexplain_to_hateval",
+  "seed": 44,
+  "tau": 0.85,
+  "pool_official_overlap": 0,
+  "base_model": "experiments/base_models/hatexplain/hatexplain_base_bs64.pth"
+}

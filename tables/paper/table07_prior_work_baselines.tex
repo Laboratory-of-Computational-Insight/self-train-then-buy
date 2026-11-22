@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Davidson$\rightarrow$} & \multicolumn{2}{c}{HatEval$\rightarrow$} & \multicolumn{2}{c}{HateXplain$\rightarrow$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Baseline & HatE & HateX & Dav & HateX & Dav & HatE & Mean \\
+\midrule
+Multi-source pooling$^{\ddagger}$ & \textbf{.745}\,{\tiny$\pm$.004} & .719\,{\tiny$\pm$.007} & .730\,{\tiny$\pm$.027} & .719\,{\tiny$\pm$.007} & \textbf{.730}\,{\tiny$\pm$.027} & \textbf{.745}\,{\tiny$\pm$.004} & \textbf{.731} \\
+DAPT/TAPT & .738\,{\tiny$\pm$.011} & \textbf{.725}\,{\tiny$\pm$.006} & .825\,{\tiny$\pm$.035} & .676\,{\tiny$\pm$.038} & .617\,{\tiny$\pm$.035} & .688\,{\tiny$\pm$.013} & .711 \\
+UDALM & \textbf{.745}\,{\tiny$\pm$.008} & .722\,{\tiny$\pm$.012} & .827\,{\tiny$\pm$.030} & .672\,{\tiny$\pm$.023} & .625\,{\tiny$\pm$.045} & .699\,{\tiny$\pm$.007} & .715 \\
+Tri-training & .673\,{\tiny$\pm$.009} & .711\,{\tiny$\pm$.016} & \textbf{.855}\,{\tiny$\pm$.025} & \textbf{.738}\,{\tiny$\pm$.043} & .636\,{\tiny$\pm$.016} & .606\,{\tiny$\pm$.043} & .703 \\
+\midrule
+Agreement ST (ours) & .714\,{\tiny$\pm$.005} & .818\,{\tiny$\pm$.003} & .754\,{\tiny$\pm$.013} & .724\,{\tiny$\pm$.003} & .945\,{\tiny$\pm$.003} & .715\,{\tiny$\pm$.014} & .778 \\
+LLM distillation (ours) & \textbf{.771}\,{\tiny$\pm$.001} & \textbf{.849}\,{\tiny$\pm$.002} & \textbf{.967}\,{\tiny$\pm$.001} & \textbf{.844}\,{\tiny$\pm$.002} & \textbf{.966}\,{\tiny$\pm$.001} & \textbf{.767}\,{\tiny$\pm$.001} & \textbf{.861} \\
+\bottomrule
+\end{tabular}
+\caption{Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted objective, and seeds (42, 43, and 44). Cells are target-test AUC, mean\,$\pm$\,standard deviation across seeds; bold marks the best value per column within each block. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. None of these baselines uses target labels or the LLM signal. The reference rows repeat, from Table~\ref{tab:free-results}, our two zero-human-label encoders: JSD-agreement self-training and LLM distillation. Both use no target labels but do use the LLM signal---for example selection and for pseudo-labels, respectively. $^{\ddagger}$ Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.}
+\label{tab:app-baselines}
+\end{table*}

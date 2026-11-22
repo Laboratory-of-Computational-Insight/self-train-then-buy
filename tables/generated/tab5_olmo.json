@@ -1,0 +1,19 @@
+{
+ "olmo7biraw": {
+  "random": ".907",
+  "jsd": ".910",
+  "llama_entropy": ".909",
+  "best": ".912"
+ },
+ "olmo1biraw": {
+  "random": ".888",
+  "jsd": ".888",
+  "llama_entropy": ".876",
+  "best": ".892"
+ },
+ "labelonly": {
+  "200": ".765",
+  "1000": ".852",
+  "2000": ".891"
+ }
+}

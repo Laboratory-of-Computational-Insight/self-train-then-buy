@@ -1,0 +1,24 @@
+\midrule
+\multicolumn{7}{l}{\crupd{\textit{OLMo-7B-0724-Instruct teacher}}} \\
+\crupd{Davidson \(\rightarrow\) HatEval} & \crupd{.704} & \crupd{\textbf{.820}} & \crupd{.635} & \crupd{.746} & \crupd{\underline{.820}} & \crupd{Raw OLMo (.820)} \\
+\crupd{HatEval \(\rightarrow\) Davidson} & \crupd{.703} & \crupd{\underline{.924}} & \crupd{.703\(^{\dagger}\)} & \crupd{.770} & \crupd{\textbf{.966}\(^{*}\)} & \crupd{LLM distill (.966)} \\
+\midrule
+\crupd{Davidson \(\rightarrow\) HateXplain} & \crupd{.690} & \crupd{\textbf{.875}\(^{*}\)} & \crupd{.715} & \crupd{.807} & \crupd{\underline{.845}} & \crupd{Raw OLMo (.875)} \\
+\crupd{HateXplain \(\rightarrow\) Davidson} & \crupd{.612} & \crupd{.924} & \crupd{.585} & \crupd{\underline{.937}} & \crupd{\textbf{.965}\(^{*}\)} & \crupd{LLM distill (.965)} \\
+\midrule
+\crupd{HatEval \(\rightarrow\) HateXplain} & \crupd{.669} & \crupd{\textbf{.875}\(^{*}\)} & \crupd{.669\(^{\dagger}\)} & \crupd{.725} & \crupd{\underline{.840}} & \crupd{Raw OLMo (.875)} \\
+\crupd{HateXplain \(\rightarrow\) HatEval} & \crupd{.655} & \crupd{\textbf{.820}\(^{*}\)} & \crupd{.573} & \crupd{.719} & \crupd{\underline{.814}} & \crupd{Raw OLMo (.820)} \\
+\midrule
+\crupd{Mean} & \crupd{.672} & \crupd{.873} & \crupd{.647} & \crupd{.784} & \crupd{\underline{.875}} & \crupd{Pairwise best (.887)} \\
+\midrule
+\multicolumn{7}{l}{\crupd{\textit{OLMo-1B-0724-Instruct teacher}}} \\
+\crupd{Davidson \(\rightarrow\) HatEval} & \crupd{.704} & \crupd{.605} & \crupd{.635} & \crupd{\textbf{.771}} & \crupd{\underline{.747}\(^{*}\)} & \crupd{Agreement ST (.771)} \\
+\crupd{HatEval \(\rightarrow\) Davidson} & \crupd{\underline{.703}} & \crupd{.692} & \crupd{.703\(^{\dagger}\)} & \crupd{.677} & \crupd{\textbf{.806}\(^{*}\)} & \crupd{LLM distill (.806)} \\
+\midrule
+\crupd{Davidson \(\rightarrow\) HateXplain} & \crupd{.690} & \crupd{.666} & \crupd{.715} & \crupd{\textbf{.771}} & \crupd{\underline{.728}\(^{*}\)} & \crupd{Agreement ST (.771)} \\
+\crupd{HateXplain \(\rightarrow\) Davidson} & \crupd{.612} & \crupd{.692} & \crupd{.585} & \crupd{\textbf{.872}} & \crupd{\underline{.865}\(^{*}\)} & \crupd{Agreement ST (.872)} \\
+\midrule
+\crupd{HatEval \(\rightarrow\) HateXplain} & \crupd{.669} & \crupd{.666} & \crupd{.669\(^{\dagger}\)} & \crupd{\underline{.720}} & \crupd{\textbf{.721}\(^{*}\)} & \crupd{LLM distill (.721)} \\
+\crupd{HateXplain \(\rightarrow\) HatEval} & \crupd{.655} & \crupd{.605} & \crupd{.573} & \crupd{\textbf{.754}} & \crupd{\underline{.731}\(^{*}\)} & \crupd{Agreement ST (.754)} \\
+\midrule
+\crupd{Mean} & \crupd{.672} & \crupd{.654} & \crupd{.647} & \crupd{.761} & \crupd{\underline{.766}} & \crupd{Pairwise best (.782)} \\

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+& & & \multicolumn{2}{c}{Hybrid @2,000} & Label-only \\
+\cmidrule(lr){4-5}
+Teacher & Raw & Distill & Random & Best rule & @2,000 \\
+\midrule
+LLaMA-3 & .915 & .840 & .855 & .862 & .800 \\
+OLMo-7B-I & .870 & .839 & .854 & .861 & .800 \\
+OLMo-1B-I & .357 & .371 & .550 & .550 & .800 \\
+\bottomrule
+\end{tabular}
+\caption{ToxiGen target, Dolma-clean split (pool 8,012, test 880 texts). Means over the three source datasets and three seeds (per source: Table~\ref{tab:app-toxigen}). Hybrid: distillation, then purchases with the random rule or the best of three rules (chosen after seeing the results).}
+\label{tab:toxigen}
+\end{table}

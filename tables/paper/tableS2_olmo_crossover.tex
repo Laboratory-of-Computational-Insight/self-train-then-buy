@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Source \(\rightarrow\) target & \begin{tabular}[b]{@{}l@{}}Best\\zero-label\end{tabular} & AUC &
+\begin{tabular}[b]{@{}r@{}}Raw teacher\\\(B_{\times}\)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Best zero-label\\\(B_{\times}\)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Hybrid\\@2,000\end{tabular} &
+\begin{tabular}[b]{@{}r@{}}Gain\\@2,000\end{tabular} & Best @2,000 arm \\
+\midrule
+\multicolumn{8}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) HatEval & Raw OLMo & \underline{.820} & 200 & 200 & \textbf{.872} & \textbf{+.052} & LLM distill + JSD \\
+HatEval \(\rightarrow\) Davidson & LLM distill & \underline{.966} & 200 & 200 & \textbf{.973} & \textbf{+.007} & LLM distill + JSD \\
+\midrule
+Davidson \(\rightarrow\) HateXplain & Raw OLMo & \underline{.875} & 800 & 800 & \textbf{.898} & \textbf{+.023} & LLM distill + OLMo entropy \\
+HateXplain \(\rightarrow\) Davidson & LLM distill & \underline{.965} & 200 & 200 & \textbf{.971} & \textbf{+.006} & LLM distill + OLMo entropy \\
+\midrule
+HatEval \(\rightarrow\) HateXplain & Raw OLMo & \underline{.875} & 800 & 800 & \textbf{.893} & \textbf{+.018} & LLM distill + OLMo entropy \\
+HateXplain \(\rightarrow\) HatEval & Raw OLMo & \underline{.820} & 200 & 200 & \textbf{.865} & \textbf{+.045} & LLM distill + JSD \\
+\midrule
+Mean & Per-transfer best & \underline{.887} & 200--800 & 200--800 & \textbf{.912} & \textbf{+.025} & --- \\
+\midrule
+\multicolumn{8}{l}{\textit{OLMo-1B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) HatEval & Agreement ST & \underline{.771} & 200 & 400 & \textbf{.843} & \textbf{+.072} & LLM distill + random \\
+HatEval \(\rightarrow\) Davidson & LLM distill & \underline{.806} & 200 & 200 & \textbf{.971} & \textbf{+.165} & LLM distill + JSD \\
+\midrule
+Davidson \(\rightarrow\) HateXplain & Agreement ST & \underline{.771} & 200 & 400 & \textbf{.876} & \textbf{+.105} & LLM distill + JSD \\
+HateXplain \(\rightarrow\) Davidson & Agreement ST & \underline{.872} & 200 & 200 & \textbf{.967} & \textbf{+.095} & LLM distill + JSD \\
+\midrule
+HatEval \(\rightarrow\) HateXplain & LLM distill & \underline{.721} & 200 & 200 & \textbf{.876} & \textbf{+.155} & LLM distill + JSD \\
+HateXplain \(\rightarrow\) HatEval & Agreement ST & \underline{.754} & 200 & 400 & \textbf{.822} & \textbf{+.068} & LLM distill + random \\
+\midrule
+Mean & Per-transfer best & \underline{.782} & 200 & 200--400 & \textbf{.892} & \textbf{+.110} & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table~\ref{tab:crossover-results}). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval\(\rightarrow\)HateXplain crossing at 800 clears the reference by less than 0.001 and becomes robust at the next budget.}
+\label{tab:app-olmo-paid}
+\end{table*}

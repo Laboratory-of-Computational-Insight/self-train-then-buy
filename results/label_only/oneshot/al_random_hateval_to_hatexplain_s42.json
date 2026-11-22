@@ -1,0 +1,50 @@
+{
+  "pair": "hateval_to_hatexplain",
+  "seed": 42,
+  "criterion": "random",
+  "method": "label-only AL, single-model LLM entropy acquisition, gold only",
+  "n_pool": 4432,
+  "budget_0": {
+    "our_split": {
+      "auc": 0.6692064056590697,
+      "macro_f1": 0.3282999947772497,
+      "minority_recall": 0.9875311720698254,
+      "n": 2984
+    }
+  },
+  "by_budget": {
+    "200": {
+      "n_gold": 200,
+      "pos_rate_of_gold": 0.415,
+      "sec": 9.2,
+      "our_split": {
+        "auc": 0.7294364687196477,
+        "macro_f1": 0.6698952922438612,
+        "minority_recall": 0.600166251039069,
+        "n": 2984
+      }
+    },
+    "1000": {
+      "n_gold": 1000,
+      "pos_rate_of_gold": 0.408,
+      "sec": 42.8,
+      "our_split": {
+        "auc": 0.7845065419923893,
+        "macro_f1": 0.7192113694747739,
+        "minority_recall": 0.6633416458852868,
+        "n": 2984
+      }
+    },
+    "2000": {
+      "n_gold": 2000,
+      "pos_rate_of_gold": 0.3985,
+      "sec": 85.9,
+      "our_split": {
+        "auc": 0.8523926941022888,
+        "macro_f1": 0.7747575922540832,
+        "minority_recall": 0.7497921862011637,
+        "n": 2984
+      }
+    }
+  }
+}

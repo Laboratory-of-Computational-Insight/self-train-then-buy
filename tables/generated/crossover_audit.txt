@@ -1,0 +1,22 @@
+CONSISTENCY AUDIT
+
+transfer                          Bx   crossing rule   best @2k rule  margin@Bx
+Davidson $\rightarrow$ HatEval   400   LLaMA entropy             JSD    +0.0006   <- different rules
+HatEval $\rightarrow$ Davidson   200   LLaMA entropy    symmetric KL    +0.0040   <- different rules
+Davidson $\rightarrow$ HateXpl   800   LLaMA entropy   LLaMA entropy    +0.0023
+HateXplain $\rightarrow$ David   200   LLaMA entropy             JSD    +0.0038   <- different rules
+HatEval $\rightarrow$ HateXpla   800   LLaMA entropy   LLaMA entropy    +0.0002
+HateXplain $\rightarrow$ HatEv   600   LLaMA entropy             JSD    +0.0002   <- different rules
+
+  rows where the crossing rule differs from the 2,000-label winner: 4
+    davidson_to_hateval, hateval_to_davidson, hatexplain_to_davidson, hatexplain_to_hateval
+    -> the table must say so, or a reader will attribute Bx to the named arm
+  crossings with margin < 0.001: 3
+    davidson_to_hateval at 400 (+0.00058)
+    hateval_to_hatexplain at 800 (+0.00015)
+    hatexplain_to_hateval at 600 (+0.00024)
+
+  mean @2k        = 0.9135
+  mean reference  = 0.8810
+  mean gain       = +0.0324   <- difference of the printed means
+  (averaging rounded per-pair gains would give +0.0327, which is NOT self-consistent)

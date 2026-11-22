@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+Teacher & Source & Source BERT & Raw & Agree.\ ST & Distill & \(R\) & Hybrid @2,000 & Best @2,000 & Label-only @2,000 \\
+\midrule
+LLaMA-3-8B-Instruct & Davidson & .559 & .915 & .698 & .840 & .915 & .855 & .859 & .793 \\
+ & HatEval & .739 & .915 & .739 & .833 & .915 & .851 & .859 & .795 \\
+ & HateXplain & .597 & .915 & .626 & .846 & .915 & .859 & .868 & .813 \\
+\midrule
+OLMo-7B-0724-Instruct & Davidson & .559 & .870 & .715 & .840 & .870 & .854 & .859 & .793 \\
+ & HatEval & .739 & .870 & .701 & .830 & .870 & .850 & .857 & .795 \\
+ & HateXplain & .597 & .870 & .633 & .846 & .870 & .859 & .868 & .813 \\
+\midrule
+OLMo-1B-0724-Instruct & Davidson & .559 & .357 & .623 & .358 & .623 & .536 & .536 & .793 \\
+ & HatEval & .739 & .357 & .562 & .371 & .739 & .537 & .537 & .795 \\
+ & HateXplain & .597 & .357 & .579 & .385 & .597 & .577 & .577 & .813 \\
+\bottomrule
+\end{tabular}
+\caption{ToxiGen target (Dolma-clean split), per source and teacher (three seeds).}
+\label{tab:app-toxigen}
+\end{table*}

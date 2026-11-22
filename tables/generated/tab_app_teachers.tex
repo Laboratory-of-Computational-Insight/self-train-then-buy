@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+Teacher & Transfer & Source & Raw & Agree.\ ST & Distill & \(R\) & \(B_{\times}\) best & \(B_{\times}\) random & Best @2,000 \\
+\midrule
+OLMo-7B-0724-Instruct & Davidson \(\rightarrow\) HatEval & .704 & .820 & .746 & .820 & .820 & 200 & 200 & .872 \\
+ & HatEval \(\rightarrow\) Davidson & .703 & .924 & .770 & .966 & .966 & 200 & 200 & .973 \\
+ & Davidson \(\rightarrow\) HateXplain & .690 & .875 & .807 & .845 & .875 & 800 & 1,000 & .898 \\
+ & HateXplain \(\rightarrow\) Davidson & .612 & .924 & .937 & .965 & .965 & 200 & 200 & .971 \\
+ & HatEval \(\rightarrow\) HateXplain & .669 & .875 & .725 & .840 & .875 & 800 & 1,200 & .893 \\
+ & HateXplain \(\rightarrow\) HatEval & .655 & .820 & .719 & .814 & .820 & 200 & 400 & .865 \\
+\midrule
+OLMo-1B-0724-Instruct & Davidson \(\rightarrow\) HatEval & .704 & .605 & .771 & .747 & .771 & 400 & 400 & .843 \\
+ & HatEval \(\rightarrow\) Davidson & .703 & .692 & .677 & .806 & .806 & 200 & 200 & .971 \\
+ & Davidson \(\rightarrow\) HateXplain & .690 & .666 & .771 & .728 & .771 & 400 & 400 & .876 \\
+ & HateXplain \(\rightarrow\) Davidson & .612 & .692 & .872 & .865 & .872 & 200 & 200 & .967 \\
+ & HatEval \(\rightarrow\) HateXplain & .669 & .666 & .720 & .721 & .721 & 200 & 200 & .876 \\
+ & HateXplain \(\rightarrow\) HatEval & .655 & .605 & .754 & .731 & .754 & 400 & 400 & .822 \\
+\bottomrule
+\end{tabular}
+\caption{Weaker teachers, per transfer (three seeds). Columns as in Tables~\ref{tab:free-results} and~\ref{tab:crossover-results}.}
+\label{tab:app-teachers}
+\end{table*}

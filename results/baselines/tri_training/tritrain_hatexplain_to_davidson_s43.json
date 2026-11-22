@@ -1,0 +1,79 @@
+{
+  "pair": "hatexplain_to_davidson",
+  "seed": 43,
+  "rounds": 3,
+  "method": "classic tri-training (Zhou & Li 2005; Ruder & Plank ACL 2018)",
+  "n_source": 7421,
+  "n_pool": 2671,
+  "diagnostics": [
+    {
+      "round": 1,
+      "pairwise_agreement": [
+        0.9532,
+        0.951,
+        0.9558
+      ],
+      "all_three_agree": 0.9299887682515912,
+      "m0_n_pseudo": 2553,
+      "m0_pseudo_acc": 0.5699177438307873,
+      "m0_pseudo_pos_rate": 0.15902859381120252,
+      "m1_n_pseudo": 2540,
+      "m1_pseudo_acc": 0.5728346456692913,
+      "m1_pseudo_pos_rate": 0.15984251968503937,
+      "m2_n_pseudo": 2546,
+      "m2_pseudo_acc": 0.5683424980361351,
+      "m2_pseudo_pos_rate": 0.16182246661429694
+    },
+    {
+      "round": 2,
+      "pairwise_agreement": [
+        0.9708,
+        0.9689,
+        0.9734
+      ],
+      "all_three_agree": 0.9565705728191688,
+      "m0_n_pseudo": 2600,
+      "m0_pseudo_acc": 0.5873076923076923,
+      "m0_pseudo_pos_rate": 0.195,
+      "m1_n_pseudo": 2588,
+      "m1_pseudo_acc": 0.5884853168469861,
+      "m1_pseudo_pos_rate": 0.18778979907264295,
+      "m2_n_pseudo": 2593,
+      "m2_pseudo_acc": 0.586579251831855,
+      "m2_pseudo_pos_rate": 0.1885846509834169
+    },
+    {
+      "round": 3,
+      "pairwise_agreement": [
+        0.9764,
+        0.9757,
+        0.973
+      ],
+      "all_three_agree": 0.9625608386372145,
+      "m0_n_pseudo": 2599,
+      "m0_pseudo_acc": 0.5936898807233552,
+      "m0_pseudo_pos_rate": 0.20892651019622932,
+      "m1_n_pseudo": 2606,
+      "m1_pseudo_acc": 0.5928626247122026,
+      "m1_pseudo_pos_rate": 0.21066768994627783,
+      "m2_n_pseudo": 2608,
+      "m2_pseudo_acc": 0.593941717791411,
+      "m2_pseudo_pos_rate": 0.21549079754601227
+    }
+  ],
+  "round0_ensemble": {
+    "our_split": {
+      "auc": 0.6190309397239349,
+      "macro_f1": 0.548775273687023,
+      "minority_recall": 0.933649289099526,
+      "n": 1781
+    }
+  },
+  "our_split": {
+    "auc": 0.6313515707587491,
+    "macro_f1": 0.5934149068592082,
+    "minority_recall": 0.8945497630331753,
+    "n": 1781
+  },
+  "total_sec": 630.1
+}

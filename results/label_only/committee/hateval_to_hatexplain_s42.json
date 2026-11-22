@@ -1,0 +1,81 @@
+{
+  "pair": "hateval_to_hatexplain",
+  "seed": 42,
+  "runs": {
+    "al__jsd": {
+      "concept": "al",
+      "criterion": "jsd",
+      "K": 10,
+      "b": 200,
+      "rounds": [
+        {
+          "round": 0,
+          "auc": 0.6692064056590697,
+          "n_labeled": 0
+        },
+        {
+          "round": 1,
+          "auc": 0.6632805035884928,
+          "n_labeled": 200,
+          "sec": 44.6
+        },
+        {
+          "round": 2,
+          "auc": 0.7060465064178408,
+          "n_labeled": 400,
+          "sec": 52.9
+        },
+        {
+          "round": 3,
+          "auc": 0.7396831708861853,
+          "n_labeled": 600,
+          "sec": 61.4
+        },
+        {
+          "round": 4,
+          "auc": 0.770965156825324,
+          "n_labeled": 800,
+          "sec": 70.0
+        },
+        {
+          "round": 5,
+          "auc": 0.787707877974911,
+          "n_labeled": 1000,
+          "sec": 78.5
+        },
+        {
+          "round": 6,
+          "auc": 0.7985900399665258,
+          "n_labeled": 1200,
+          "sec": 87.0
+        },
+        {
+          "round": 7,
+          "auc": 0.7898137867011303,
+          "n_labeled": 1400,
+          "sec": 95.5
+        },
+        {
+          "round": 8,
+          "auc": 0.817450571587128,
+          "n_labeled": 1600,
+          "sec": 104.1
+        },
+        {
+          "round": 9,
+          "auc": 0.8012165916856745,
+          "n_labeled": 1800,
+          "sec": 112.7
+        },
+        {
+          "round": 10,
+          "auc": 0.8127584837270476,
+          "n_labeled": 2000,
+          "sec": 121.2
+        }
+      ]
+    }
+  },
+  "timestamp": "20260803_180050",
+  "mode": "pure_loops_night23"
+}

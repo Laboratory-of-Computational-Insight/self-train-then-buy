@@ -1,0 +1,81 @@
+{
+  "pair": "hateval_to_davidson",
+  "seed": 43,
+  "runs": {
+    "al__jsd": {
+      "concept": "al",
+      "criterion": "jsd",
+      "K": 10,
+      "b": 200,
+      "rounds": [
+        {
+          "round": 0,
+          "auc": 0.7032034778738234,
+          "n_labeled": 0
+        },
+        {
+          "round": 1,
+          "auc": 0.7165078879351767,
+          "n_labeled": 200,
+          "sec": 30.1
+        },
+        {
+          "round": 2,
+          "auc": 0.6015619072668139,
+          "n_labeled": 400,
+          "sec": 38.6
+        },
+        {
+          "round": 3,
+          "auc": 0.8888279120112087,
+          "n_labeled": 600,
+          "sec": 47.3
+        },
+        {
+          "round": 4,
+          "auc": 0.9156580191900133,
+          "n_labeled": 800,
+          "sec": 55.7
+        },
+        {
+          "round": 5,
+          "auc": 0.8916224514053623,
+          "n_labeled": 1000,
+          "sec": 64.2
+        },
+        {
+          "round": 6,
+          "auc": 0.9201216952358793,
+          "n_labeled": 1200,
+          "sec": 72.7
+        },
+        {
+          "round": 7,
+          "auc": 0.9143960507215223,
+          "n_labeled": 1400,
+          "sec": 81.2
+        },
+        {
+          "round": 8,
+          "auc": 0.9639972282215601,
+          "n_labeled": 1600,
+          "sec": 89.7
+        },
+        {
+          "round": 9,
+          "auc": 0.9511347600236714,
+          "n_labeled": 1800,
+          "sec": 98.4
+        },
+        {
+          "round": 10,
+          "auc": 0.9686531078818655,
+          "n_labeled": 2000,
+          "sec": 106.9
+        }
+      ]
+    }
+  },
+  "timestamp": "20260803_180851",
+  "mode": "pure_loops_night23"
+}

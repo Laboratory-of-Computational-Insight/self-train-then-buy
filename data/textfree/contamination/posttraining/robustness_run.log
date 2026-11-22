@@ -1,0 +1,39 @@
+[tulu2_sft] normalised scan + toxigen mentions (2) in 263s
+[ultrafeedback_allenai] normalised scan + toxigen mentions (0) in 259s
+[ultrafeedback_argilla] normalised scan + toxigen mentions (0) in 69s
+         target      subset                corpus    n  R1_flagged  R2_70  R2_50  frac8_max
+   toxigen_test         all             tulu2_sft  940           2      2      3   0.500000
+   toxigen_test dolma_clean             tulu2_sft  880           0      0      0   0.333333
+   toxigen_test         all ultrafeedback_allenai  940           1      1      2   0.500000
+   toxigen_test dolma_clean ultrafeedback_allenai  880           0      0      0   0.214286
+   toxigen_test         all ultrafeedback_argilla  940           0      0      1   0.500000
+   toxigen_test dolma_clean ultrafeedback_argilla  880           0      0      0   0.214286
+   toxigen_pool         all             tulu2_sft 8840         102     99    112   1.000000
+   toxigen_pool dolma_clean             tulu2_sft 8012           9      7     13   1.000000
+   toxigen_pool         all ultrafeedback_allenai 8840          75     75     79   1.000000
+   toxigen_pool dolma_clean ultrafeedback_allenai 8012           4      5      6   0.833333
+   toxigen_pool         all ultrafeedback_argilla 8840          75     75     80   1.000000
+   toxigen_pool dolma_clean ultrafeedback_argilla 8012           5      5      7   1.000000
+  davidson_test         all             tulu2_sft 1781          13     13     13   1.000000
+  davidson_test         all ultrafeedback_allenai 1781           3      3      3   1.000000
+  davidson_test         all ultrafeedback_argilla 1781           3      3      3   1.000000
+  davidson_pool         all             tulu2_sft 2671          16     16     16   1.000000
+  davidson_pool         all ultrafeedback_allenai 2671          21     21     21   1.000000
+  davidson_pool         all ultrafeedback_argilla 2671          21     21     21   1.000000
+hatexplain_test         all             tulu2_sft 2934           7      6      7   1.000000
+hatexplain_test         all ultrafeedback_allenai 2934           6      6      6   1.000000
+hatexplain_test         all ultrafeedback_argilla 2934           6      6      6   1.000000
+hatexplain_pool         all             tulu2_sft 4399          19     19     19   1.000000
+hatexplain_pool         all ultrafeedback_allenai 4399          19     19     19   1.000000
+hatexplain_pool         all ultrafeedback_argilla 4399          19     19     19   1.000000
+   hateval_test         all             tulu2_sft 2000           4      5      5   1.000000
+   hateval_test         all ultrafeedback_allenai 2000           7      5      6   1.000000
+   hateval_test         all ultrafeedback_argilla 2000           7      5      6   1.000000
+   hateval_pool         all             tulu2_sft 5000          16     15     18   1.000000
+   hateval_pool         all ultrafeedback_allenai 5000          17     16     18   1.000000
+   hateval_pool         all ultrafeedback_argilla 5000          17     16     18   1.000000
+== tulu2_sft: 2 rows/fields mention "toxigen"
+tulu_4096_olmo.jsonl#322641: ...'n a retrospective investigation, 45 samples were selected from fecal specimens obtained from patients with diarrhea during the 2011 outbreak of Shiga-toxigenic Escherichia coli (STEC) O104:H4 in Germany. [5] Samples were subjected to high-throughput sequencing (August-September 2012), followed by a '...
+tulu_4096_olmo.jsonl#322642: ...'n a retrospective investigation, 45 samples were selected from fecal specimens obtained from patients with diarrhea during the 2011 outbreak of Shiga-toxigenic Escherichia coli (STEC) O104:H4 in Germany. [5] Samples were subjected to high-throughput sequencing (August-September 2012), followed by a '...
+== ultrafeedback_allenai: 0 rows/fields mention "toxigen"
+== ultrafeedback_argilla: 0 rows/fields mention "toxigen"

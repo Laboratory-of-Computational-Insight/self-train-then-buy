@@ -1,0 +1,19 @@
+# never commit post text: original corpora and rebuilt files stay local
+data/corpora/
+data/full/
+
+# model weights and generated outputs
+models/
+jobs/logs/
+
+# run bookkeeping
+*.lock
+*.tmp
+p1cache/
+preds/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store

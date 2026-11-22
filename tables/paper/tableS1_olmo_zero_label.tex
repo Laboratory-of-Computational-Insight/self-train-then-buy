@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrl}
+\toprule
+Source \(\rightarrow\) target & Source BERT & Raw teacher & BERT ST & Agreement ST & LLM distill & Best zero-label policy \\
+\midrule
+\multicolumn{7}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) HatEval & .704 & \textbf{.820} & .635 & .746 & \underline{.820} & Raw OLMo (.820) \\
+HatEval \(\rightarrow\) Davidson & .703 & \underline{.924} & .703\(^{\dagger}\) & .770 & \textbf{.966}\(^{*}\) & LLM distill (.966) \\
+\midrule
+Davidson \(\rightarrow\) HateXplain & .690 & \textbf{.875}\(^{*}\) & .715 & .807 & \underline{.845} & Raw OLMo (.875) \\
+HateXplain \(\rightarrow\) Davidson & .612 & .924 & .585 & \underline{.937} & \textbf{.965}\(^{*}\) & LLM distill (.965) \\
+\midrule
+HatEval \(\rightarrow\) HateXplain & .669 & \textbf{.875}\(^{*}\) & .669\(^{\dagger}\) & .725 & \underline{.840} & Raw OLMo (.875) \\
+HateXplain \(\rightarrow\) HatEval & .655 & \textbf{.820}\(^{*}\) & .573 & .719 & \underline{.814} & Raw OLMo (.820) \\
+\midrule
+Mean & .672 & .873 & .647 & .784 & \underline{.875} & Per-transfer best (.887) \\
+\midrule
+\multicolumn{7}{l}{\textit{OLMo-1B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) HatEval & .704 & .605 & .635 & \textbf{.771} & \underline{.747}\(^{*}\) & Agreement ST (.771) \\
+HatEval \(\rightarrow\) Davidson & \underline{.703} & .692 & .703\(^{\dagger}\) & .677 & \textbf{.806}\(^{*}\) & LLM distill (.806) \\
+\midrule
+Davidson \(\rightarrow\) HateXplain & .690 & .666 & .715 & \textbf{.771} & \underline{.728}\(^{*}\) & Agreement ST (.771) \\
+HateXplain \(\rightarrow\) Davidson & .612 & .692 & .585 & \textbf{.872} & \underline{.865}\(^{*}\) & Agreement ST (.872) \\
+\midrule
+HatEval \(\rightarrow\) HateXplain & .669 & .666 & .669\(^{\dagger}\) & \underline{.720} & \textbf{.721}\(^{*}\) & LLM distill (.721) \\
+HateXplain \(\rightarrow\) HatEval & .655 & .605 & .573 & \textbf{.754} & \underline{.731}\(^{*}\) & Agreement ST (.754) \\
+\midrule
+Mean & .672 & .654 & .647 & .761 & \underline{.766} & Per-transfer best (.782) \\
+\bottomrule
+\end{tabular}}
+\caption{Zero-human-label results per transfer with the OLMo teachers (columns and marks as in Table~\ref{tab:free-results}; test in Appendix~\ref{sec:appendix}). Source BERT and BERT ST do not use the teacher, so they repeat the LLaMA-3 values.}
+\label{tab:app-olmo-zero}
+\end{table*}

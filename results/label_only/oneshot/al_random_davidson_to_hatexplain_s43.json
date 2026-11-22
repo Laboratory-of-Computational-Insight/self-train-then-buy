@@ -1,0 +1,50 @@
+{
+  "pair": "davidson_to_hatexplain",
+  "seed": 43,
+  "criterion": "random",
+  "method": "label-only AL, single-model LLM entropy acquisition, gold only",
+  "n_pool": 4432,
+  "budget_0": {
+    "our_split": {
+      "auc": 0.6904580211458999,
+      "macro_f1": 0.6524535173305399,
+      "minority_recall": 0.6167913549459684,
+      "n": 2984
+    }
+  },
+  "by_budget": {
+    "200": {
+      "n_gold": 200,
+      "pos_rate_of_gold": 0.415,
+      "sec": 9.0,
+      "our_split": {
+        "auc": 0.7237231644825798,
+        "macro_f1": 0.6802377892067835,
+        "minority_recall": 0.6600166251039069,
+        "n": 2984
+      }
+    },
+    "1000": {
+      "n_gold": 1000,
+      "pos_rate_of_gold": 0.408,
+      "sec": 42.8,
+      "our_split": {
+        "auc": 0.8316178485099249,
+        "macro_f1": 0.7694511021080919,
+        "minority_recall": 0.7040731504571903,
+        "n": 2984
+      }
+    },
+    "2000": {
+      "n_gold": 2000,
+      "pos_rate_of_gold": 0.3985,
+      "sec": 85.9,
+      "our_split": {
+        "auc": 0.8799389323808203,
+        "macro_f1": 0.8083425463557241,
+        "minority_recall": 0.7905236907730673,
+        "n": 2984
+      }
+    }
+  }
+}

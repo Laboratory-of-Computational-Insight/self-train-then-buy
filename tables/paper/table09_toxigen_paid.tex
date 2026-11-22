@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Source \(\rightarrow\) target & Best zero-label & AUC & Raw teacher \(B_{\times}\) & Best zero-label \(B_{\times}\) & Hybrid @2,000 & Gain @2,000 & Best @2,000 arm \\
+\midrule
+\multicolumn{8}{l}{\textit{LLaMA-3-8B-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
+HatEval \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
+HateXplain \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).047 & LLM distill + LLaMA entropy \\
+\midrule
+Mean & Per-transfer best & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .862 & \(-\).053 & --- \\
+\midrule
+\multicolumn{8}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).011 & LLM distill + OLMo entropy \\
+HatEval \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .857 & \(-\).013 & LLM distill + OLMo entropy \\
+HateXplain \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).002 & LLM distill + OLMo entropy \\
+\midrule
+Mean & Per-transfer best & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .861 & \(-\).009 & --- \\
+\midrule
+\multicolumn{8}{l}{\textit{OLMo-1B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & Agreement ST & \underline{.623} & 200 & \(>\)2,000 & .536 & \(-\).087 & LLM distill + random \\
+HatEval \(\rightarrow\) ToxiGen & Source BERT & \underline{.739} & 200 & \(>\)2,000 & .537 & \(-\).202 & LLM distill + random \\
+HateXplain \(\rightarrow\) ToxiGen & Source BERT & \underline{.597} & 200 & \(>\)2,000 & .577 & \(-\).020 & LLM distill + random \\
+\midrule
+Mean & Per-transfer best & \underline{.653} & 200 & \(>\)2,000 & .550 & \(-\).103 & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Paid adaptation on the ToxiGen target (columns as in Table~\ref{tab:crossover-results}). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. \(>\)2,000: not reached within 2,000 labels.}
+\label{tab:app-tox-paid}
+\end{table*}

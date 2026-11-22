@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}}
+\toprule
+Category & Policy & Human labels & Target supervision & Purpose \\
+\midrule
+\multirow{2}{*}{No adaptation}
+& Source transfer & 0 & None & Cross-dataset baseline \\
+& Raw LLaMA & 0 & LLaMA predictions & Teacher baseline \\
+\midrule
+\multirow{3}{*}{\shortstack{Zero-human-label\\adaptation}}& BERT self-training & 0 & BERT confidence + labels & Self-adaptation \\
+& Agreement self-training & 0 & BERT--LLaMA agreement + BERT labels & Agreement filtering \\
+& LLM-to-BERT distillation & 0 & LLaMA confidence + labels & Teacher-to-student transfer \\
+\midrule
+\multirow{2}{*}{Paid adaptation}
+& Label-only adaptation & 100--2,000 & Gold labels & Human supervision only \\
+& Hybrid adaptation & 200--2,000 & Pseudo-labels + gold labels & Compose free and paid supervision \\
+\midrule
+Acquisition study
+& Acquisition ablation & 200--2,000 & JSD, symmetric KL, BERT/LLaMA entropy, random & Effect of acquisition rule \\
+\bottomrule
+\end{tabular}
+\caption{Experimental conditions. All paid policies start from the same source model and use the same
+adaptation pool and maximum annotation budget.}
+\label{tab:experiment-map}
+\end{table*}

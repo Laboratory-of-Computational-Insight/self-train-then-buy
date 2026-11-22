@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+ & \multicolumn{3}{c}{LLaMA-3} & OLMo-7B & OLMo-1B \\
+Policy / Budget & 200 & 1,000 & 2,000 & 2,000 & 2,000 \\
+\hline
+Hybrid (random) & .865 & .882 & .899 & .907 & .888 \\
+Hybrid (BERT entropy) & .866 & .888 & .902 & -- & -- \\
+Hybrid (committee) & .863 & .883 & .906 & .910 & .888 \\
+Hybrid (teacher entropy) & .869 & .891 & .905 & .909 & .876 \\
+Hybrid (best evaluated) & \textbf{.869} & \textbf{.894} & \textbf{.913} & \textbf{.912} & \textbf{.892} \\
+\hline
+Label-only (random) & .765 & .852 & .891 & .891 & .891 \\
+\hline
+\end{tabular}}
+\caption{Mean target-test AUC over the six transfers. Single-rule hybrid rows start from LLM distillation; ``committee'' is the better of JSD and symmetric KL per transfer, and ``best evaluated'' takes, per transfer and budget, the best arm with either first stage (OLMo: random, JSD, and teacher entropy only; -- not run). Label-only buys the same labels without pseudo-supervision and uses no teacher, so its 2,000-label value repeats across columns. Bold: best per column. }
+\label{tab:paid-results}
+\end{table}

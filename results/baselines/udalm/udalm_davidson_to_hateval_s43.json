@@ -1,0 +1,89 @@
+{
+  "pair": "davidson_to_hateval",
+  "seed": 43,
+  "method": "UDALM (DAPT + mixed CE/MLM)",
+  "lam": 0.1111111111111111,
+  "stage1_mlm_epoch": 3,
+  "stage1_hist": [
+    {
+      "epoch": 0,
+      "val_mlm_loss": 4.337651527404785
+    },
+    {
+      "epoch": 3,
+      "val_mlm_loss": 2.6698461303710936,
+      "sec": 26.2
+    }
+  ],
+  "stage2_epoch": 7,
+  "stage2_hist": [
+    {
+      "epoch": 0,
+      "mixed_dev_loss": 2.4862852424253683
+    },
+    {
+      "epoch": 1,
+      "mixed_dev_loss": 2.461519858090023,
+      "sec": 149.7
+    },
+    {
+      "epoch": 2,
+      "mixed_dev_loss": 2.479843155220951,
+      "sec": 149.9
+    },
+    {
+      "epoch": 3,
+      "mixed_dev_loss": 2.4844163060267173,
+      "sec": 149.9
+    },
+    {
+      "epoch": 4,
+      "mixed_dev_loss": 2.329013559860385,
+      "sec": 150.0
+    },
+    {
+      "epoch": 5,
+      "mixed_dev_loss": 2.3228658848383303,
+      "sec": 150.0
+    },
+    {
+      "epoch": 6,
+      "mixed_dev_loss": 2.280916782716984,
+      "sec": 150.1
+    },
+    {
+      "epoch": 7,
+      "mixed_dev_loss": 2.2583206307065025,
+      "sec": 150.0
+    },
+    {
+      "epoch": 8,
+      "mixed_dev_loss": 2.355228691269991,
+      "sec": 150.1
+    },
+    {
+      "epoch": 9,
+      "mixed_dev_loss": 2.3210175214943365,
+      "sec": 150.1
+    },
+    {
+      "epoch": 10,
+      "mixed_dev_loss": 2.3805592700342713,
+      "sec": 150.1
+    }
+  ],
+  "stage1_sec": 81.0,
+  "stage2_sec": 1505.7,
+  "our_split": {
+    "auc": 0.7545272356515422,
+    "macro_f1": 0.6646841441608642,
+    "minority_recall": 0.5849514563106796,
+    "n": 2000
+  },
+  "official_split": {
+    "auc": 0.6054891519388024,
+    "macro_f1": 0.5117734652704391,
+    "minority_recall": 0.736322869955157,
+    "n": 2747
+  }
+}

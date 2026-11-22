@@ -1,0 +1,45 @@
+% ===== Appendix A: prior-work baselines =====
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Davidson$\rightarrow$} & \multicolumn{2}{c}{HatEval$\rightarrow$} & \multicolumn{2}{c}{HateXplain$\rightarrow$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Baseline & HatE & HateX & Dav & HateX & Dav & HatE & Mean \\
+\midrule
+Multi-source pooling$^{\ddagger}$ & .745\,{\tiny$\pm$.004} & .719\,{\tiny$\pm$.007} & .730\,{\tiny$\pm$.027} & .719\,{\tiny$\pm$.007} & .730\,{\tiny$\pm$.027} & .745\,{\tiny$\pm$.004} & .731 \\
+DAPT/TAPT & .738\,{\tiny$\pm$.011} & .725\,{\tiny$\pm$.006} & .825\,{\tiny$\pm$.035} & .676\,{\tiny$\pm$.038} & .617\,{\tiny$\pm$.035} & .688\,{\tiny$\pm$.013} & .711 \\
+UDALM & .745\,{\tiny$\pm$.008} & .722\,{\tiny$\pm$.012} & .827\,{\tiny$\pm$.030} & .672\,{\tiny$\pm$.023} & .625\,{\tiny$\pm$.045} & .699\,{\tiny$\pm$.007} & .715 \\
+Tri-training & .673\,{\tiny$\pm$.009} & .711\,{\tiny$\pm$.016} & .855\,{\tiny$\pm$.025} & .738\,{\tiny$\pm$.043} & .636\,{\tiny$\pm$.016} & .606\,{\tiny$\pm$.043} & .703 \\
+\bottomrule
+\end{tabular}
+\caption{Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted objective, and seeds (42/43/44). Cells are target-test AUC, mean\,$\pm$\,standard deviation across seeds. None of these baselines uses target labels or the LLM signal. $^{\ddagger}$Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.}
+\label{tab:app-baselines}
+\end{table*}
+
+% ===== Appendix B: seed standard deviations =====
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Davidson$\rightarrow$} & \multicolumn{2}{c}{HatEval$\rightarrow$} & \multicolumn{2}{c}{HateXplain$\rightarrow$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Policy & HatE & HateX & Dav & HateX & Dav & HatE & Mean \\
+\midrule
+\multicolumn{8}{l}{\emph{Zero-human-label policies} (Table~\ref{tab:free-results})} \\
+BERT ST & .635\,{\tiny$\pm$.012} & .715\,{\tiny$\pm$.001} & .703\,{\tiny$\pm$.000} & .669\,{\tiny$\pm$.000} & .585\,{\tiny$\pm$.004} & .573\,{\tiny$\pm$.037} & .647 \\
+Agreement ST & .714\,{\tiny$\pm$.005} & .818\,{\tiny$\pm$.003} & .754\,{\tiny$\pm$.013} & .724\,{\tiny$\pm$.003} & .945\,{\tiny$\pm$.003} & .715\,{\tiny$\pm$.014} & .778 \\
+LLM distill & .771\,{\tiny$\pm$.001} & .849\,{\tiny$\pm$.002} & .967\,{\tiny$\pm$.001} & .844\,{\tiny$\pm$.002} & .966\,{\tiny$\pm$.001} & .767\,{\tiny$\pm$.001} & .861 \\
+\midrule
+\multicolumn{8}{l}{\emph{Hybrid at 2{,}000 purchased labels} (Table~\ref{tab:paid-results})} \\
+Hybrid (random) & .844\,{\tiny$\pm$.003} & .896\,{\tiny$\pm$.005} & .971\,{\tiny$\pm$.001} & .881\,{\tiny$\pm$.006} & .969\,{\tiny$\pm$.001} & .834\,{\tiny$\pm$.002} & .899 \\
+Hybrid (BERT entropy) & .864\,{\tiny$\pm$.001} & .872\,{\tiny$\pm$.006} & .971\,{\tiny$\pm$.001} & .872\,{\tiny$\pm$.002} & .970\,{\tiny$\pm$.001} & .862\,{\tiny$\pm$.006} & .902 \\
+Hybrid (JSD) & .871\,{\tiny$\pm$.002} & .878\,{\tiny$\pm$.005} & .972\,{\tiny$\pm$.000} & .882\,{\tiny$\pm$.004} & .971\,{\tiny$\pm$.001} & .865\,{\tiny$\pm$.001} & .906 \\
+Hybrid (symmetric KL) & .869\,{\tiny$\pm$.002} & .875\,{\tiny$\pm$.008} & .972\,{\tiny$\pm$.001} & .878\,{\tiny$\pm$.002} & .970\,{\tiny$\pm$.001} & .860\,{\tiny$\pm$.002} & .904 \\
+\bottomrule
+\end{tabular}
+\caption{Seed-level variability. Every trainable condition is repeated with seeds 42, 43, and 44; cells give the mean and standard deviation across those runs, and the final column the mean across the six transfers. Source-only BERT and raw LLaMA are deterministic given a transfer and carry no seed variance. Two BERT-ST cells (HatEval-source transfers) report the unadapted source model, since no target example passed the confidence filter.}
+\label{tab:app-seeds}
+\end{table*}

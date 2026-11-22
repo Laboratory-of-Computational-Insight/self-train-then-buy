@@ -1,0 +1,74 @@
+{
+  "pair": "davidson_to_hateval",
+  "seed": 43,
+  "criterion": "llama_entropy",
+  "method": "label-only AL, single-model LLM entropy acquisition, gold only",
+  "n_pool": 5000,
+  "budget_0": {
+    "our_split": {
+      "auc": 0.7037833944257315,
+      "macro_f1": 0.6295894742847223,
+      "minority_recall": 0.46480582524271846,
+      "n": 2000
+    },
+    "official_split": {
+      "auc": 0.6146674140508221,
+      "macro_f1": 0.5252617211316926,
+      "minority_recall": 0.611659192825112,
+      "n": 2747
+    }
+  },
+  "by_budget": {
+    "200": {
+      "n_gold": 200,
+      "pos_rate_of_gold": 0.47,
+      "sec": 9.1,
+      "our_split": {
+        "auc": 0.7657890826233406,
+        "macro_f1": 0.675586770957513,
+        "minority_recall": 0.5194174757281553,
+        "n": 2000
+      },
+      "official_split": {
+        "auc": 0.6332149059175239,
+        "macro_f1": 0.5215234274113626,
+        "minority_recall": 0.7506726457399103,
+        "n": 2747
+      }
+    },
+    "1000": {
+      "n_gold": 1000,
+      "pos_rate_of_gold": 0.478,
+      "sec": 42.8,
+      "our_split": {
+        "auc": 0.7709623291063998,
+        "macro_f1": 0.6944170651455428,
+        "minority_recall": 0.5254854368932039,
+        "n": 2000
+      },
+      "official_split": {
+        "auc": 0.6594670491514991,
+        "macro_f1": 0.5664344968756734,
+        "minority_recall": 0.8618834080717489,
+        "n": 2747
+      }
+    },
+    "2000": {
+      "n_gold": 2000,
+      "pos_rate_of_gold": 0.4915,
+      "sec": 85.6,
+      "our_split": {
+        "auc": 0.8005498315831188,
+        "macro_f1": 0.7161019161489062,
+        "minority_recall": 0.5521844660194175,
+        "n": 2000
+      },
+      "official_split": {
+        "auc": 0.6312818737360415,
+        "macro_f1": 0.5226542166323512,
+        "minority_recall": 0.8869955156950673,
+        "n": 2747
+      }
+    }
+  }
+}

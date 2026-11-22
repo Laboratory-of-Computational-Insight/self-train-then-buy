@@ -1,0 +1,22 @@
+{
+  "n_sel": 4102,
+  "pseudo_acc": 0.7579229644076061,
+  "train_sec": 175.9,
+  "our_split": {
+    "auc": 0.7686125421042204,
+    "macro_f1": 0.684375,
+    "minority_recall": 0.6031553398058253,
+    "n": 2000
+  },
+  "official_split": {
+    "auc": 0.6534533544359449,
+    "macro_f1": 0.5644683282153824,
+    "minority_recall": 0.7883408071748879,
+    "n": 2747
+  },
+  "pair": "davidson_to_hateval",
+  "seed": 43,
+  "tau": 0.85,
+  "pool_official_overlap": 0,
+  "base_model": "experiments/base_models/davidson/davidson_base_bs64.pth"
+}

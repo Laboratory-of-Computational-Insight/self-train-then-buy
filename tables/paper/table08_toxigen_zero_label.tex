@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrl}
+\toprule
+Source \(\rightarrow\) target & Source BERT & Raw teacher & BERT ST & Agreement ST & LLM distill & Best zero-label policy \\
+\midrule
+\multicolumn{7}{l}{\textit{LLaMA-3-8B-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & .559 & \textbf{.915}\(^{*}\) & -- & .698 & \underline{.840} & Raw LLaMA (.915) \\
+HatEval \(\rightarrow\) ToxiGen & .739 & \textbf{.915}\(^{*}\) & -- & .739 & \underline{.833} & Raw LLaMA (.915) \\
+HateXplain \(\rightarrow\) ToxiGen & .597 & \textbf{.915}\(^{*}\) & -- & .626 & \underline{.846} & Raw LLaMA (.915) \\
+\midrule
+Mean & .632 & \underline{.915} & -- & .688 & .840 & Per-transfer best (.915) \\
+\midrule
+\multicolumn{7}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & .559 & \textbf{.870}\(^{*}\) & -- & .715 & \underline{.840} & Raw OLMo (.870) \\
+HatEval \(\rightarrow\) ToxiGen & .739 & \textbf{.870}\(^{*}\) & -- & .701 & \underline{.830} & Raw OLMo (.870) \\
+HateXplain \(\rightarrow\) ToxiGen & .597 & \textbf{.870}\(^{*}\) & -- & .633 & \underline{.846} & Raw OLMo (.870) \\
+\midrule
+Mean & .632 & \underline{.870} & -- & .683 & .839 & Per-transfer best (.870) \\
+\midrule
+\multicolumn{7}{l}{\textit{OLMo-1B-0724-Instruct teacher}} \\
+Davidson \(\rightarrow\) ToxiGen & \underline{.559} & .357 & -- & \textbf{.623} & .358 & Agreement ST (.623) \\
+HatEval \(\rightarrow\) ToxiGen & \textbf{.739} & .357 & -- & \underline{.562} & .371 & Source BERT (.739) \\
+HateXplain \(\rightarrow\) ToxiGen & \textbf{.597} & .357 & -- & \underline{.579} & .385\(^{*}\) & Source BERT (.597) \\
+\midrule
+Mean & \underline{.632} & .357 & -- & .588 & .371 & Per-transfer best (.653) \\
+\bottomrule
+\end{tabular}}
+\caption{Zero-human-label results on the ToxiGen target (decontaminated split; columns and marks as in Table~\ref{tab:free-results}). BERT ST was not run on ToxiGen. The source BERT is the best zero-label policy only with OLMo-1B.}
+\label{tab:app-tox-zero}
+\end{table*}

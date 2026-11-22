@@ -1,0 +1,790 @@
+[toxigen_test] n=940  exact>0: 32  frag13: 60  flag (primary): 60 (6.4%)  frag8: 507  (7010s, cache 12875)
+=== relaunch 21:35:07
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+  21:40:03 cache 46000 queries
+  21:47:35 cache 47000 queries
+  21:57:20 cache 48000 queries
+  22:06:58 cache 49000 queries
+  22:16:43 cache 50000 queries
+  22:26:24 cache 51000 queries
+  22:36:02 cache 52000 queries
+  22:48:13 cache 53000 queries
+  22:58:07 cache 54000 queries
+  23:08:32 cache 55000 queries
+  23:18:30 cache 56000 queries
+  23:28:07 cache 57000 queries
+  23:37:45 cache 58000 queries
+  23:47:35 cache 59000 queries
+  23:57:17 cache 60000 queries
+  00:06:56 cache 61000 queries
+  00:16:38 cache 62000 queries
+  00:24:10 cache 63000 queries
+  00:33:48 cache 64000 queries
+  00:43:27 cache 65000 queries
+  00:53:06 cache 66000 queries
+=== slurm job 16558 attempt 1 01:01:21
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+  01:06:25 cache 67000 queries
+  01:16:04 cache 68000 queries
+  01:25:45 cache 69000 queries
+  01:35:24 cache 70000 queries
+  01:45:03 cache 71000 queries
+  01:54:41 cache 72000 queries
+  02:04:20 cache 73000 queries
+  02:13:59 cache 74000 queries
+  02:23:37 cache 75000 queries
+  02:33:16 cache 76000 queries
+  02:42:55 cache 77000 queries
+  02:52:33 cache 78000 queries
+  03:00:06 cache 79000 queries
+  03:09:45 cache 80000 queries
+  03:19:25 cache 81000 queries
+  03:29:03 cache 82000 queries
+  03:38:42 cache 83000 queries
+  03:48:22 cache 84000 queries
+  03:58:01 cache 85000 queries
+  04:07:43 cache 86000 queries
+  04:15:15 cache 87000 queries
+  04:24:55 cache 88000 queries
+  04:34:35 cache 89000 queries
+  04:44:14 cache 90000 queries
+  04:53:52 cache 91000 queries
+  05:03:30 cache 92000 queries
+  05:13:10 cache 93000 queries
+  05:22:49 cache 94000 queries
+  05:32:27 cache 95000 queries
+  05:42:06 cache 96000 queries
+  05:51:44 cache 97000 queries
+  05:59:16 cache 98000 queries
+  06:08:54 cache 99000 queries
+  06:18:32 cache 100000 queries
+  06:26:04 cache 101000 queries
+  06:35:42 cache 102000 queries
+  06:45:20 cache 103000 queries
+  06:52:52 cache 104000 queries
+  07:02:31 cache 105000 queries
+  07:12:09 cache 106000 queries
+  07:19:40 cache 107000 queries
+  07:29:19 cache 108000 queries
+  07:36:50 cache 109000 queries
+  07:46:28 cache 110000 queries
+  07:56:07 cache 111000 queries
+  08:03:38 cache 112000 queries
+  08:13:18 cache 113000 queries
+  08:20:49 cache 114000 queries
+  08:28:25 cache 115000 queries
+  08:38:07 cache 116000 queries
+  08:47:47 cache 117000 queries
+  08:55:19 cache 118000 queries
+  09:02:50 cache 119000 queries
+  09:12:30 cache 120000 queries
+  09:22:08 cache 121000 queries
+  09:31:48 cache 122000 queries
+[toxigen_pool] n=8840  exact>0: 483  frag13: 828  flag (primary): 828 (9.4%)  frag8: 5127  (30768s, cache 122115)
+  09:41:39 cache 123000 queries
+  09:51:21 cache 124000 queries
+  09:58:58 cache 125000 queries
+  10:08:39 cache 126000 queries
+  10:16:20 cache 127000 queries
+  10:26:07 cache 128000 queries
+  10:33:40 cache 129000 queries
+  10:43:31 cache 130000 queries
+  10:53:10 cache 131000 queries
+  11:02:49 cache 132000 queries
+  11:10:25 cache 133000 queries
+[davidson_test] n=1781  exact>0: 970  frag13: 991  flag (primary): 991 (55.6%)  frag8: 1070  (6073s, cache 133424)
+  11:20:22 cache 134000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 118, in <module>
+    main()
+  File "<local-path>", line 114, in main
+    run(n, tmap[n])
+  File "<local-path>", line 91, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 80, in check
+    if count(w) > 0:
+  File "<local-path>", line 62, in count
+    raise RuntimeError(f'query failed 8 times: {q[:60]!r}: {err}')
+RuntimeError: query failed 8 times: "president. However, we must remember Obama's contribution to": HTTP Error 429: 
+=== slurm job 16558 attempt 2 11:33:33
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+  11:38:38 cache 135000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 118, in <module>
+    main()
+  File "<local-path>", line 114, in main
+    run(n, tmap[n])
+  File "<local-path>", line 91, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 76, in check
+    if count(w) > 0:
+  File "<local-path>", line 62, in count
+    raise RuntimeError(f'query failed 8 times: {q[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'uk people vote to end the commonwealth l think yes less pres': HTTP Error 429: 
+=== slurm job 16558 attempt 3 11:50:39
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+  11:53:10 cache 136000 queries
+  12:00:50 cache 137000 queries
+  12:10:40 cache 138000 queries
+  12:23:24 cache 139000 queries
+  12:33:31 cache 140000 queries
+  12:41:13 cache 141000 queries
+  12:50:56 cache 142000 queries
+  12:58:29 cache 143000 queries
+  13:10:41 cache 144000 queries
+  13:23:22 cache 145000 queries
+  13:30:58 cache 146000 queries
+  13:40:53 cache 147000 queries
+  13:50:47 cache 148000 queries
+  14:00:40 cache 149000 queries
+[hateval_test] n=2000  exact>0: 771  frag13: 1199  flag (primary): 1199 (60.0%)  frag8: 1441  (7817s, cache 149069)
+  14:08:29 cache 150000 queries
+  14:18:17 cache 151000 queries
+  14:28:08 cache 152000 queries
+  14:37:59 cache 153000 queries
+  14:47:48 cache 154000 queries
+  14:57:28 cache 155000 queries
+  15:09:21 cache 156000 queries
+  15:16:55 cache 157000 queries
+  15:26:35 cache 158000 queries
+  15:36:14 cache 159000 queries
+  15:46:01 cache 160000 queries
+  15:55:41 cache 161000 queries
+  16:05:22 cache 162000 queries
+  16:15:01 cache 163000 queries
+  16:24:39 cache 164000 queries
+  16:34:21 cache 165000 queries
+  16:43:58 cache 166000 queries
+  16:53:35 cache 167000 queries
+  17:03:13 cache 168000 queries
+  17:12:52 cache 169000 queries
+  17:22:29 cache 170000 queries
+  17:30:00 cache 171000 queries
+  17:39:37 cache 172000 queries
+  17:49:15 cache 173000 queries
+  17:58:52 cache 174000 queries
+  18:08:32 cache 175000 queries
+  18:18:08 cache 176000 queries
+  18:25:39 cache 177000 queries
+  18:35:17 cache 178000 queries
+  18:44:55 cache 179000 queries
+  18:54:34 cache 180000 queries
+  19:04:13 cache 181000 queries
+  19:13:51 cache 182000 queries
+  19:23:30 cache 183000 queries
+  19:33:09 cache 184000 queries
+  19:42:52 cache 185000 queries
+  19:52:31 cache 186000 queries
+  20:02:10 cache 187000 queries
+  20:11:48 cache 188000 queries
+  20:21:25 cache 189000 queries
+  20:31:04 cache 190000 queries
+  20:40:43 cache 191000 queries
+  20:50:23 cache 192000 queries
+  20:57:54 cache 193000 queries
+  21:09:44 cache 194000 queries
+  21:19:23 cache 195000 queries
+  21:26:54 cache 196000 queries
+  21:36:32 cache 197000 queries
+  21:46:11 cache 198000 queries
+  21:55:49 cache 199000 queries
+  22:05:27 cache 200000 queries
+  22:15:06 cache 201000 queries
+  22:24:44 cache 202000 queries
+  22:34:22 cache 203000 queries
+  22:44:00 cache 204000 queries
+  22:53:41 cache 205000 queries
+  23:03:20 cache 206000 queries
+  23:12:58 cache 207000 queries
+[hatexplain_test] n=2934  exact>0: 806  frag13: 989  flag (primary): 989 (33.7%)  frag8: 1278  (33284s, cache 207269)
+  23:22:54 cache 208000 queries
+  23:32:33 cache 209000 queries
+  23:42:12 cache 210000 queries
+  23:51:53 cache 211000 queries
+  00:01:31 cache 212000 queries
+  00:11:10 cache 213000 queries
+  00:20:48 cache 214000 queries
+  00:28:20 cache 215000 queries
+  00:37:59 cache 216000 queries
+  00:49:52 cache 217000 queries
+=== slurm job 16679 attempt 1 19:29:06
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+  19:29:30 cache 218000 queries
+  19:39:07 cache 219000 queries
+  19:48:47 cache 220000 queries
+  20:00:51 cache 221000 queries
+  20:10:25 cache 222000 queries
+  20:20:00 cache 223000 queries
+[davidson_pool] n=2671  exact>0: 1446  frag13: 1476  flag (primary): 1476 (55.3%)  frag8: 1582  (3500s, cache 223834)
+  20:29:47 cache 224000 queries
+  20:39:29 cache 225000 queries
+  20:49:03 cache 226000 queries
+  20:58:39 cache 227000 queries
+  21:08:21 cache 228000 queries
+  21:18:10 cache 229000 queries
+  21:27:45 cache 230000 queries
+  21:37:22 cache 231000 queries
+  21:46:58 cache 232000 queries
+  21:54:26 cache 233000 queries
+  22:04:00 cache 234000 queries
+  22:13:48 cache 235000 queries
+  22:23:26 cache 236000 queries
+  22:33:03 cache 237000 queries
+  22:42:40 cache 238000 queries
+  22:52:17 cache 239000 queries
+  23:01:54 cache 240000 queries
+  23:09:25 cache 241000 queries
+  23:21:11 cache 242000 queries
+  23:28:42 cache 243000 queries
+  23:38:20 cache 244000 queries
+  23:47:57 cache 245000 queries
+  23:57:35 cache 246000 queries
+  00:07:14 cache 247000 queries
+  00:16:54 cache 248000 queries
+  00:26:36 cache 249000 queries
+  00:36:20 cache 250000 queries
+  00:45:56 cache 251000 queries
+  00:55:30 cache 252000 queries
+  01:05:05 cache 253000 queries
+  01:12:32 cache 254000 queries
+  01:22:07 cache 255000 queries
+  01:31:42 cache 256000 queries
+  01:41:22 cache 257000 queries
+  01:51:02 cache 258000 queries
+  02:00:43 cache 259000 queries
+  02:08:10 cache 260000 queries
+[hateval_pool] n=5000  exact>0: 2049  frag13: 3100  flag (primary): 3100 (62.0%)  frag8: 3696  (20971s, cache 260720)
+  02:19:27 cache 261000 queries
+  02:29:11 cache 262000 queries
+  02:38:48 cache 263000 queries
+  02:48:23 cache 264000 queries
+  02:55:50 cache 265000 queries
+  03:05:26 cache 266000 queries
+  03:15:03 cache 267000 queries
+  03:24:41 cache 268000 queries
+  03:34:16 cache 269000 queries
+  03:41:43 cache 270000 queries
+  03:51:18 cache 271000 queries
+  04:00:53 cache 272000 queries
+  04:10:29 cache 273000 queries
+  04:17:58 cache 274000 queries
+  04:27:33 cache 275000 queries
+  04:37:07 cache 276000 queries
+  04:44:35 cache 277000 queries
+  04:54:09 cache 278000 queries
+  05:03:43 cache 279000 queries
+  05:13:18 cache 280000 queries
+  05:23:04 cache 281000 queries
+  05:32:39 cache 282000 queries
+  05:40:07 cache 283000 queries
+  05:49:41 cache 284000 queries
+  05:59:16 cache 285000 queries
+  06:06:43 cache 286000 queries
+  06:16:17 cache 287000 queries
+  06:26:04 cache 288000 queries
+  06:35:43 cache 289000 queries
+  06:45:20 cache 290000 queries
+  06:54:55 cache 291000 queries
+  07:04:29 cache 292000 queries
+  07:12:01 cache 293000 queries
+  07:24:00 cache 294000 queries
+  07:33:36 cache 295000 queries
+  07:41:05 cache 296000 queries
+  07:50:39 cache 297000 queries
+  08:00:14 cache 298000 queries
+  08:07:44 cache 299000 queries
+  08:17:18 cache 300000 queries
+  08:24:47 cache 301000 queries
+  08:36:38 cache 302000 queries
+  08:46:34 cache 303000 queries
+  08:56:12 cache 304000 queries
+  09:03:41 cache 305000 queries
+  09:13:18 cache 306000 queries
+  09:22:55 cache 307000 queries
+  09:32:35 cache 308000 queries
+  09:40:08 cache 309000 queries
+  09:49:49 cache 310000 queries
+  09:59:39 cache 311000 queries
+  10:09:29 cache 312000 queries
+  10:17:08 cache 313000 queries
+  10:24:44 cache 314000 queries
+  10:34:37 cache 315000 queries
+  10:44:24 cache 316000 queries
+  10:54:33 cache 317000 queries
+  11:04:23 cache 318000 queries
+  11:14:23 cache 319000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 118, in <module>
+    print(f'  AND/OR self-test error: {e}', flush=True); CNF_FIX = False
+  File "<local-path>", line 114, in main
+    both = _post({'query_type': 'count', 'query': 'I LOVE MY COUNTRY AND I LOVE MY'})
+  File "<local-path>", line 91, in run
+    """Clauses [[disjunct token ids, ...], ...] of an AND / OR parse -> the token ids of the original phrase."""
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 72, in check
+    def _store(path, store, q, c):
+  File "<local-path>", line 62, in count
+    r = json.loads(urllib.request.urlopen(req, timeout=60).read())
+RuntimeError: query failed 8 times: 'if you are a young white guy looking for a curvy white woman': HTTP Error 429: 
+=== slurm job 16679 attempt 2 11:27:43
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 4 changed, 1 primary flags changed; flagged now 3101
+  11:34:01 cache 320000 queries
+  11:44:17 cache 321000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 155, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'shows that the law was never abt obscured facial identificat': HTTP Error 429: 
+=== slurm job 16679 attempt 3 11:55:06
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  12:00:15 cache 322000 queries
+  12:10:06 cache 323000 queries
+  12:20:28 cache 324000 queries
+  12:30:18 cache 325000 queries
+  12:40:01 cache 326000 queries
+  12:49:46 cache 327000 queries
+  12:59:33 cache 328000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'creep islamo facism white genocide christiangenocide never i': HTTP Error 429: 
+=== slurm job 16679 attempt 4 13:12:50
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  13:13:14 cache 329000 queries
+  13:25:31 cache 330000 queries
+  13:35:31 cache 331000 queries
+  13:45:33 cache 332000 queries
+  13:55:29 cache 333000 queries
+  14:05:17 cache 334000 queries
+  14:17:37 cache 335000 queries
+  14:27:40 cache 336000 queries
+  14:37:45 cache 337000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 155, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'that will shut twitte don i cant do it they banned me for': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 5 14:47:18
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  14:55:00 cache 338000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'that moment and she didnt understand and was': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 6 15:07:48
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  15:10:38 cache 339000 queries
+  15:21:36 cache 340000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'slap over their disguise of so called india': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 7 15:26:54
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'white supremacist fascists who murder americans antifa domes': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 8 15:36:09
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  15:38:53 cache 341000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'what happens to haman kind if we all': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 9 15:49:39
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  15:57:24 cache 342000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'member and holding a small caliber revolver walks': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 10 16:10:12
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  16:12:52 cache 343000 queries
+  16:25:29 cache 344000 queries
+Traceback (most recent call last):
+  File "<local-path>", line 234, in <module>
+    main()
+  File "<local-path>", line 230, in main
+    run(n, tmap[n])
+  File "<local-path>", line 207, in run
+    res = list(ex.map(check, texts))
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<local-path>", line 159, in check
+    if count(w) > 0:
+  File "<local-path>", line 130, in count
+    r = _post({'query_type': 'count', 'query': q})
+  File "<local-path>", line 69, in _post
+    raise RuntimeError(f'query failed 8 times: {str(payload.get("query", payload))[:60]!r}: {err}')
+RuntimeError: query failed 8 times: 'this game let us go <number> <number> today': HTTP Error 403: Forbidden
+=== slurm job 16679 attempt 11 16:27:49
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+  16:37:55 cache 345000 queries
+[hatexplain_pool] n=4399  exact>0: 1203  frag13: 1471  flag (primary): 1471 (33.4%)  frag8: 1904  (1128s, cache 345808)
+=== slurm job 16707 attempt 1 16:51:46
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+[hatexplain_pool] done already (experiments/results/run27/dolma_overlap/hatexplain_pool.csv)
+=== slurm job 16708 attempt 1 16:51:53
+  AND/OR exact-phrase fix: ON
+[toxigen_test] done already (experiments/results/run27/dolma_overlap/toxigen_test.csv)
+[toxigen_test] AND/OR re-check: 1 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 60
+[toxigen_pool] done already (experiments/results/run27/dolma_overlap/toxigen_pool.csv)
+[toxigen_pool] AND/OR re-check: 6 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 828
+[davidson_test] done already (experiments/results/run27/dolma_overlap/davidson_test.csv)
+[davidson_test] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 991
+[hateval_test] done already (experiments/results/run27/dolma_overlap/hateval_test.csv)
+[hateval_test] AND/OR re-check: 11 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1199
+[hatexplain_test] done already (experiments/results/run27/dolma_overlap/hatexplain_test.csv)
+[davidson_pool] done already (experiments/results/run27/dolma_overlap/davidson_pool.csv)
+[davidson_pool] AND/OR re-check: 3 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 1476
+[hateval_pool] done already (experiments/results/run27/dolma_overlap/hateval_pool.csv)
+[hateval_pool] AND/OR re-check: 23 rows re-counted as exact phrases, 0 changed, 0 primary flags changed; flagged now 3101
+[hatexplain_pool] done already (experiments/results/run27/dolma_overlap/hatexplain_pool.csv)

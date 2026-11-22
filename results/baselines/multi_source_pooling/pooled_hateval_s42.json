@@ -1,0 +1,45 @@
+{
+  "target": "hateval",
+  "sources": [
+    "davidson",
+    "hatexplain"
+  ],
+  "seed": 42,
+  "source_sizes": {
+    "davidson": 4452,
+    "hatexplain": 7421
+  },
+  "method": "multi-source pooling (Antypas-style LODO)",
+  "pooled_full": {
+    "n_train": 11873,
+    "sec": 508.4,
+    "our_split": {
+      "auc": 0.7462075242718446,
+      "macro_f1": 0.6664876568466994,
+      "minority_recall": 0.5327669902912622,
+      "n": 2000
+    },
+    "official_split": {
+      "auc": 0.6231529719511123,
+      "macro_f1": 0.5653576129736038,
+      "minority_recall": 0.7318385650224215,
+      "n": 2747
+    }
+  },
+  "pooled_matched": {
+    "n_train": 7421,
+    "sec": 317.5,
+    "our_split": {
+      "auc": 0.7248138333003105,
+      "macro_f1": 0.6478645133178448,
+      "minority_recall": 0.49514563106796117,
+      "n": 2000
+    },
+    "official_split": {
+      "auc": 0.6355150356106569,
+      "macro_f1": 0.5619339568554178,
+      "minority_recall": 0.7139013452914799,
+      "n": 2747
+    }
+  }
+}

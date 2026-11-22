@@ -1,0 +1,47 @@
+\begin{table*}[tp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Source \(\rightarrow\) target & \begin{tabular}[b]{@{}l@{}}Best\\zero-label\end{tabular} & AUC &
+\begin{tabular}[b]{@{}r@{}}Raw teacher\\\(B_{\times}\)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Best zero-label\\\(B_{\times}\)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Hybrid\\@2,000\end{tabular} &
+\begin{tabular}[b]{@{}r@{}}Gain\\@2,000\end{tabular} & Best @2,000 arm \\
+\midrule
+\multicolumn{8}{l}{\textit{LLaMA-3-8B-Instruct teacher}} \\
+Davidson \(\rightarrow\) HatEval & Raw LLaMA & \underline{.799} & 400 & 400 & \textbf{.871} & \textbf{+.072} & LLM distill + JSD \\
+HatEval \(\rightarrow\) Davidson & LLM distill & \underline{.967} & 200 & 200 & \textbf{.972} & \textbf{+.005} & Agreement ST + symmetric KL \\
+\midrule
+Davidson \(\rightarrow\) HateXplain & Raw LLaMA & \underline{.877} & 800 & 800 & \textbf{.903} & \textbf{+.026} & LLM distill + LLaMA entropy \\
+HateXplain \(\rightarrow\) Davidson & LLM distill & \underline{.966} & 200 & 200 & \textbf{.971} & \textbf{+.005} & LLM distill + JSD \\
+\midrule
+HatEval \(\rightarrow\) HateXplain & Raw LLaMA & \underline{.877} & 800 & 800 & \textbf{.899} & \textbf{+.022} & LLM distill + LLaMA entropy \\
+HateXplain \(\rightarrow\) HatEval & Raw LLaMA & \underline{.799} & 600 & 600 & \textbf{.865} & \textbf{+.066} & LLM distill + JSD \\
+\midrule
+Mean  & Per-transfer best & \underline{.881} & 200--800 & 200--800 & \textbf{.913} & \textbf{+.033} & --- \\
+\midrule
+\multicolumn{8}{l}{\textit{OLMo teachers: mean over the six transfers (per transfer in Supplementary Table~\ref{tab:app-olmo-paid})}} \\
+OLMo-7B-0724-Instruct & Per-transfer best & \underline{.887} & 200--800 & 200--800 & \textbf{.912} & \textbf{+.025} & --- \\
+OLMo-1B-0724-Instruct & Per-transfer best & \underline{.782} & 200 & 200--400 & \textbf{.892} & \textbf{+.110} & --- \\
+\midrule
+\multicolumn{8}{l}{\textit{Additional evaluation on the original HatEval (SemEval) test set, LLaMA-3 teacher}} \\
+Davidson \(\rightarrow\) HatEval
+& Raw LLaMA & \underline{.763}
+& \(>\)2,000 & \(>\)2,000
+& .657
+& \(-\).106
+& LLM distill + JSD \\
+
+HateXplain \(\rightarrow\) HatEval
+& Raw LLaMA & \underline{.763}
+& \(>\)2,000 & \(>\)2,000
+& .683
+& \(-\).080
+& LLM distill + JSD \\
+\bottomrule
+\end{tabular}
+}
+\caption{Crossover budgets and AUC at 2,000 purchased labels. \(B_{\times}\) is the first evaluated budget at which any hybrid arm exceeds the raw teacher (first \(B_{\times}\) column) or the best zero-label policy of Table~\ref{tab:free-results} (second); mean rows give its range over the six transfers, and \(>\)2,000 means no crossing within 2,000 labels. Hybrid @2,000 is the AUC of the best evaluated arm, Gain @2,000 its gain over the best zero-label policy (the mean gain is the mean of the per-transfer gains), and the last column names the best arm at 2,000 labels, which need not be the first to cross. The zero-label reference is underlined; bold marks hybrid results above it. Crossings by less than 0.001 (Davidson\(\rightarrow\)HatEval at 400; HatEval\(\rightarrow\)HateXplain at 800; HateXplain\(\rightarrow\)HatEval at 600) become robust at the next budget. Midrules group the two directions of each dataset pair.}
+\label{tab:crossover-results}
+\end{table*}

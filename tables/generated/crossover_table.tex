@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrrl}
+\toprule
+Source $\rightarrow$ target & Best zero-label & AUC & $B_{\times}$ & Crossing rule & Hybrid @2k$^{\dagger}$ & Gain @2k$^{\dagger}$ \\
+\midrule
+Davidson $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 400 & LLaMA entropy & \textbf{.871} & \textbf{+.071} \\
+HatEval $\rightarrow$ Davidson & LLM distill & \underline{.967} & 200 & LLaMA entropy & \textbf{.972} & \textbf{+.005} \\
+\midrule
+Davidson $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLaMA entropy & \textbf{.903} & \textbf{+.026} \\
+HateXplain $\rightarrow$ Davidson & LLM distill & \underline{.966} & 200 & LLaMA entropy & \textbf{.971} & \textbf{+.005} \\
+\midrule
+HatEval $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLaMA entropy & \textbf{.899} & \textbf{+.021} \\
+HateXplain $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 600 & LLaMA entropy & \textbf{.865} & \textbf{+.066} \\
+\midrule
+Mean & Pairwise best & \underline{.881} & --- & --- & \textbf{.913} & \textbf{+.032} \\
+\bottomrule
+\end{tabular}
+\caption[Paid crossover and performance at the maximum evaluated budget]{Paid crossover and performance at the maximum evaluated budget. $B_{\times}$ is the first evaluated budget at which any deployable acquisition rule exceeds the best zero-human-label policy; the \emph{crossing rule} column names the rule that achieves it, which need not be the rule with the highest AUC at 2{,}000 labels. Gains are differences of full-precision values, so the mean gain equals the difference of the printed means. Crossings clearing the reference by less than 0.001 (Davidson $\rightarrow$ HatEval at 400; HatEval $\rightarrow$ HateXplain at 800; HateXplain $\rightarrow$ HatEval at 600) become robust at the next evaluated budget. $^{\dagger}$The Hybrid @2k and Gain @2k columns are \textbf{per-transfer oracle envelopes}: for each transfer they take the best of the five acquisition rules at 2,000 labels, chosen after observing test performance, so they are an upper bound on the family rather than a deployable recipe. The best single fixed rule reaches .906 mean (distillation + JSD); see the oracle-envelope discussion in the hybrid chapter.}
+\label{tab:crossover-results}
+\end{table*}
