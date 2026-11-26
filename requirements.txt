@@ -7,6 +7,7 @@ scipy==1.14.0
 torch==2.5.0
 transformers==4.57.3
 tqdm
+matplotlib==3.9.2      # Figure 1
 pyarrow                 # ToxiGen parquet files, post-training overlap check
 huggingface_hub         # ToxiGen download, OLMo teachers
 # LLaMA-3 labelling additionally uses Meta's reference code (github.com/meta-llama/llama3)

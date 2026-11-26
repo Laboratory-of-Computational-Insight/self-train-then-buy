@@ -25,6 +25,7 @@ src/4_baselines/     DAPT/TAPT, UDALM, tri-training, pooling, original HatEval t
 src/5_contamination/ Dolma 1.7 and post-training overlap checks                       (App. C)
 src/6_analysis/      every reported table and number, recomputed from results/        (all tables)
 tables/              the paper's tables: as printed, rendered on GitHub, and regenerated
+figures/             Figure 1, drawn by src/6_analysis/figure1_pipeline.py
 jobs/                SLURM scripts with the exact arguments of every run
 data/textfree/       all inputs the code reads, with post text replaced by corpus references
 results/             the run outputs behind every reported number (3 seeds each)
@@ -51,6 +52,7 @@ python src/6_analysis/results_summary.py      # every per-transfer value, all te
 python src/6_analysis/selection_audit.py      # Sec. 5.2: purchased labels that replace wrong pseudo-labels
 python src/6_analysis/toxigen_numbers.py      # App. C: ToxiGen counts, teacher AUC intervals, hybrid vs label-only
 python src/6_analysis/fp32_check.py           # App. A: float32 output-layer check
+python src/6_analysis/figure1_pipeline.py     # Figure 1 -> figures/fig1_pipeline.pdf
 ```
 
 These read only `results/` and the label and score columns of `data/textfree/`. Conventions: every cell is a mean over
