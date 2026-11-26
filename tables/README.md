@@ -80,7 +80,7 @@ LaTeX: [`paper/table03_zero_label.tex`](paper/table03_zero_label.tex)
 | HateXplain → Davidson | LLM distill | <ins>.966</ins> | 200 | 200 | **.971** | **+.005** | LLM distill + JSD |
 | HatEval → HateXplain | Raw LLaMA | <ins>.877</ins> | 800 | 800 | **.899** | **+.022** | LLM distill + LLaMA entropy |
 | HateXplain → HatEval | Raw LLaMA | <ins>.799</ins> | 600 | 600 | **.865** | **+.066** | LLM distill + JSD |
-| Mean | Per-transfer best | <ins>.881</ins> | 200–800 | 200–800 | **.913** | **+.033** | — |
+| Mean | Per-transfer best | <ins>.881</ins> | 200–800 | 200–800 | **.914** | **+.033** | — |
 | *OLMo teachers: mean over the six transfers (per transfer in Supplementary Table S2)* |  |  |  |  |  |  |  |
 | OLMo-7B-0724-Instruct | Per-transfer best | <ins>.887</ins> | 200–800 | 200–800 | **.912** | **+.025** | — |
 | OLMo-1B-0724-Instruct | Per-transfer best | <ins>.793</ins> | 200 | 200–400 | **.892** | **+.099** | — |
@@ -101,7 +101,7 @@ LaTeX: [`paper/table04_crossover.tex`](paper/table04_crossover.tex)
 | Hybrid (BERT entropy) | .866 | .888 | .902 | – | – |
 | Hybrid (committee) | .863 | .883 | .906 | .910 | .888 |
 | Hybrid (teacher entropy) | .869 | .891 | .905 | .909 | .876 |
-| Hybrid (best evaluated) | **.869** | **.894** | **.913** | **.912** | **.892** |
+| Hybrid (best evaluated) | **.869** | **.894** | **.914** | **.912** | **.892** |
 | Label-only (random) | .765 | .852 | .891 | .891 | .891 |
 
 LaTeX: [`paper/table05_acquisition.tex`](paper/table05_acquisition.tex)

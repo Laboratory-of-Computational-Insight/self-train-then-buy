@@ -5,10 +5,10 @@ run outputs.
   results/zero_label_and_hybrid/llama3raw/<pair>_s<seed>.json   hybrid arms, hybrid.<first stage>__<rule>.phase2
   results/label_only/round_by_round/<pair>_s<seed>.json          label-only, runs.al__random.rounds
 
-Every cell: mean over seeds 42-44 per transfer, then mean over the six transfers. Hybrid rows start from LLM
+Each mean uses seeds 42-44 per transfer, then averages over the six transfers. Single-rule hybrid rows start from LLM
 distillation (first stage `llama_conf`); "committee" = the better of JSD and symmetric KL per transfer; "best evaluated"
 = per transfer and budget, the best arm. Both envelopes are printed: over either first stage (LLM distillation or
-agreement self-training) and over the LLM-distillation first stage only (as in src/6_analysis/crossover_table.py).
+agreement self-training), as in the crossover table, and over the LLM-distillation first stage only.
 
     python src/6_analysis/acquisition_table.py
 """
@@ -17,14 +17,13 @@ import os
 
 import numpy as np
 
+from crossover_table import ARMS as EITHER, DISTILL_ARMS as DISTILL, printed_gain
+
 R = 'results/zero_label_and_hybrid/llama3raw'
 L = 'results/label_only/round_by_round'
 PAIRS = ['davidson_to_hateval', 'hateval_to_davidson', 'davidson_to_hatexplain', 'hatexplain_to_davidson',
          'hateval_to_hatexplain', 'hatexplain_to_hateval']
 BUDGETS = [200, 1000, 2000]
-RULES = ['random', 'bert_entropy', 'jsd', 'kld', 'llama_entropy']
-DISTILL = [f'llama_conf__{r}' for r in RULES]
-EITHER = DISTILL + [f'jsd_agree__{r}' for r in RULES if r != 'llama_entropy']
 
 
 def f3(x):
@@ -84,7 +83,7 @@ def main():
                  'agreement ST': S.mean_last(rr, 'jsd_agree')[0], 'LLM distill': S.mean_last(rr, 'llama_conf')[0]}
         name, ref = max(((k, v) for k, v in cands.items() if v is not None), key=lambda kv: kv[1])
         best = max(x for x in (hybrid(p, a, 2000) for a in EITHER) if x is not None)
-        g = round(round(best, 3) - round(ref, 3), 3)
+        g = printed_gain(best, ref)
         gains.append(g); refs.append(ref); bests.append(best)
         print(f'| {p} | {f3(ref)} ({name}) | {f3(best)} | +{f3(g)} |')
     print(f'| mean | {f3(np.mean(refs))} | {f3(np.mean(bests))} | +{f3(np.mean(gains))} (mean of printed gains) |')

@@ -43,12 +43,12 @@ yourself (no GPU, no corpora, about a minute):
 pip install -r requirements.txt
 python src/6_analysis/dataset_table.py        # Table 1
 python src/6_analysis/zero_label_table.py     # Table 3, all teachers; teacher errors on confident pool labels (Sec. 5.2)
-python src/6_analysis/crossover_table.py      # Table 4, LLaMA-3 (crossover budgets, AUC at 2,000 labels)
+python src/6_analysis/crossover_table.py      # Table 4, LLaMA-3 (both hybrid first stages)
 python src/6_analysis/official_hateval_table.py  # Table 4, original HatEval test rows
 python src/6_analysis/acquisition_table.py    # Table 5 (LLaMA-3), Table 6 teacher-entropy row, Table 4 printed gains
 python src/6_analysis/appendix_tables.py      # Tables 6 (seed SDs) and 7 (prior-work baselines)
 python src/6_analysis/paper_tables.py         # Tables 8, 9, S1, S2 and the OLMo rows of Tables 3-5 -> tables/generated/
-python src/6_analysis/results_summary.py      # every per-transfer value, all teachers -> tables/generated/results_summary.md
+python src/6_analysis/results_summary.py      # all teachers, three hybrid rules after distillation -> tables/generated/results_summary.md
 python src/6_analysis/selection_audit.py      # Sec. 5.2: purchased labels that replace wrong pseudo-labels
 python src/6_analysis/toxigen_numbers.py      # App. C: ToxiGen counts, teacher AUC intervals, hybrid vs label-only
 python src/6_analysis/fp32_check.py           # App. A: float32 output-layer check

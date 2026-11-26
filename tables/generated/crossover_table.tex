@@ -3,20 +3,20 @@
 \small
 \begin{tabular}{llrrrrl}
 \toprule
-Source $\rightarrow$ target & Best zero-label & AUC & $B_{\times}$ & Crossing rule & Hybrid @2k$^{\dagger}$ & Gain @2k$^{\dagger}$ \\
+Source $\rightarrow$ target & Best zero-label & AUC & $B_{\times}$ & Crossing arm & Hybrid @2k$^{\dagger}$ & Gain @2k$^{\dagger}$ \\
 \midrule
-Davidson $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 400 & LLaMA entropy & \textbf{.871} & \textbf{+.071} \\
-HatEval $\rightarrow$ Davidson & LLM distill & \underline{.967} & 200 & LLaMA entropy & \textbf{.972} & \textbf{+.005} \\
+Davidson $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 400 & LLM distill + LLaMA entropy & \textbf{.871} & \textbf{+.072} \\
+HatEval $\rightarrow$ Davidson & LLM distill & \underline{.967} & 200 & LLM distill + LLaMA entropy & \textbf{.972} & \textbf{+.005} \\
 \midrule
-Davidson $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLaMA entropy & \textbf{.903} & \textbf{+.026} \\
-HateXplain $\rightarrow$ Davidson & LLM distill & \underline{.966} & 200 & LLaMA entropy & \textbf{.971} & \textbf{+.005} \\
+Davidson $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLM distill + LLaMA entropy & \textbf{.903} & \textbf{+.026} \\
+HateXplain $\rightarrow$ Davidson & LLM distill & \underline{.966} & 200 & LLM distill + LLaMA entropy & \textbf{.971} & \textbf{+.005} \\
 \midrule
-HatEval $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLaMA entropy & \textbf{.899} & \textbf{+.021} \\
-HateXplain $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 600 & LLaMA entropy & \textbf{.865} & \textbf{+.066} \\
+HatEval $\rightarrow$ HateXplain & Raw LLaMA & \underline{.877} & 800 & LLM distill + LLaMA entropy & \textbf{.899} & \textbf{+.022} \\
+HateXplain $\rightarrow$ HatEval & Raw LLaMA & \underline{.799} & 600 & LLM distill + LLaMA entropy & \textbf{.865} & \textbf{+.066} \\
 \midrule
-Mean & Pairwise best & \underline{.881} & --- & --- & \textbf{.913} & \textbf{+.032} \\
+Mean & Pairwise best & \underline{.881} & --- & --- & \textbf{.914} & \textbf{+.033} \\
 \bottomrule
 \end{tabular}
-\caption[Paid crossover and performance at the maximum evaluated budget]{Paid crossover and performance at the maximum evaluated budget. $B_{\times}$ is the first evaluated budget at which any deployable acquisition rule exceeds the best zero-human-label policy; the \emph{crossing rule} column names the rule that achieves it, which need not be the rule with the highest AUC at 2{,}000 labels. Gains are differences of full-precision values, so the mean gain equals the difference of the printed means. Crossings clearing the reference by less than 0.001 (Davidson $\rightarrow$ HatEval at 400; HatEval $\rightarrow$ HateXplain at 800; HateXplain $\rightarrow$ HatEval at 600) become robust at the next evaluated budget. $^{\dagger}$The Hybrid @2k and Gain @2k columns are \textbf{per-transfer oracle envelopes}: for each transfer they take the best of the five acquisition rules at 2,000 labels, chosen after observing test performance, so they are an upper bound on the family rather than a deployable recipe. The best single fixed rule reaches .906 mean (distillation + JSD); see the oracle-envelope discussion in the hybrid chapter.}
+\caption[Paid crossover and performance at the maximum evaluated budget]{Paid crossover and performance at the maximum evaluated budget. \(B_{\times}\) is the first evaluated budget at which any hybrid arm exceeds the best zero-human-label policy. The crossing column names the arm with the highest AUC at that budget. Crossings clearing the reference by less than 0.001 (Davidson $\rightarrow$ HatEval at 400, HatEval $\rightarrow$ HateXplain at 800, HateXplain $\rightarrow$ HatEval at 600) clear it by at least 0.001 at the next evaluated budget. \(^{\dagger}\) Hybrid @2k takes the highest AUC per transfer across the distillation and agreement self-training arms. The arm is selected after observing test AUC. Gain @2k subtracts the displayed reference AUC from the displayed hybrid AUC per transfer. The mean gain averages those differences.}
 \label{tab:crossover-results}
 \end{table*}

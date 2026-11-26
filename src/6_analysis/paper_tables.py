@@ -2,7 +2,7 @@
 """LaTeX tables for the camera-ready (commitments A11 weaker teachers, A12 ToxiGen), generated from the result files
 so that every printed number traces to a JSON. Same definitions and data as src/6_analysis/results_summary.py
 (imported): 3-seed means; reference R = best zero-label policy per transfer; B× on the 200-label grid; "random" =
-the fixed rule, "best rule" = per-budget maximum over {JSD, random, teacher entropy} (chosen after seeing results).
+the fixed rule. After LLM distillation, "best rule" takes the highest AUC per budget across JSD, random, and teacher entropy.
 
   python3 src/6_analysis/paper_tables.py
 Output: tables/generated/{tab_teachers,tab_toxigen,tab_app_teachers,tab_app_toxigen}.tex
@@ -79,8 +79,8 @@ def main():
           r'label is wrong, averaged over the three targets (gold labels used post hoc only). \(R\): best '
           r'zero-human-label policy per transfer. Hybrid and label-only columns: AUC after the given number of purchased '
           r'labels. \(B_{\times}\): range over transfers of the crossover budget with random purchases. '
-          r'\emph{Best rule}: per-budget maximum over JSD, random, and teacher-entropy purchases, chosen after seeing '
-          r'the results.}', r'\label{tab:teachers}', r'\end{table*}']
+          r'All hybrid arms start from LLM distillation. \emph{Best rule} takes the highest AUC per transfer over JSD, '
+          r'random, and teacher-entropy purchases, chosen after seeing the results.}', r'\label{tab:teachers}', r'\end{table*}']
     open(f'{OUT}/tab_teachers.tex', 'w').write('\n'.join(L) + '\n')
 
     # ---- main: ToxiGen (per teacher, mean over the three sources) ----
