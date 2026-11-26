@@ -63,7 +63,7 @@ LaTeX: [`paper/table02_conditions.tex`](paper/table02_conditions.tex)
 | Mean | .672 | <ins>.874</ins> | .647 | .778 | .861 | Per-transfer best (.881) |
 | *OLMo teachers: mean over the six transfers (per transfer in Supplementary Table S1)* |  |  |  |  |  |  |
 | OLMo-7B-0724-Instruct | .672 | .873 | .647 | .784 | <ins>.875</ins> | Per-transfer best (.887) |
-| OLMo-1B-0724-Instruct | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.782) |
+| OLMo-1B-0724-Instruct | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.793) |
 
 LaTeX: [`paper/table03_zero_label.tex`](paper/table03_zero_label.tex)
 
@@ -83,7 +83,7 @@ LaTeX: [`paper/table03_zero_label.tex`](paper/table03_zero_label.tex)
 | Mean | Per-transfer best | <ins>.881</ins> | 200–800 | 200–800 | **.913** | **+.033** | — |
 | *OLMo teachers: mean over the six transfers (per transfer in Supplementary Table S2)* |  |  |  |  |  |  |  |
 | OLMo-7B-0724-Instruct | Per-transfer best | <ins>.887</ins> | 200–800 | 200–800 | **.912** | **+.025** | — |
-| OLMo-1B-0724-Instruct | Per-transfer best | <ins>.782</ins> | 200 | 200–400 | **.892** | **+.110** | — |
+| OLMo-1B-0724-Instruct | Per-transfer best | <ins>.793</ins> | 200 | 200–400 | **.892** | **+.099** | — |
 | *Additional evaluation on the original HatEval (SemEval) test set, LLaMA-3 teacher* |  |  |  |  |  |  |  |
 | Davidson → HatEval | Raw LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .657 | -.106 | LLM distill + JSD |
 | HateXplain → HatEval | Raw LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .683 | -.080 | LLM distill + JSD |
@@ -192,7 +192,7 @@ LaTeX: [`paper/table09_toxigen_paid.tex`](paper/table09_toxigen_paid.tex)
 
 ## Table S1
 
-**OLMo teachers: zero-human-label policies per transfer.** Zero-human-label results per transfer with the OLMo teachers (columns and marks as in Table 3; test in Appendix B). Source BERT and BERT ST do not use the teacher, so they repeat the LLaMA-3 values.
+**OLMo teachers: zero-human-label policies per transfer.** Zero-human-label results per transfer with the OLMo teachers (columns and marks as in Table 3; test in Appendix B). Source BERT and BERT ST do not use the teacher, so they repeat the LLaMA-3 values. For OLMo-1B on HatEval→Davidson and HatEval→HateXplain, the strongest zero-human-label policy is tri-training (Table 7), which uses neither the teacher nor target labels.
 
 | Source → target | Source BERT | Raw teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
 |---|---|---|---|---|---|---|
@@ -206,18 +206,18 @@ LaTeX: [`paper/table09_toxigen_paid.tex`](paper/table09_toxigen_paid.tex)
 | Mean | .672 | .873 | .647 | .784 | <ins>.875</ins> | Per-transfer best (.887) |
 | *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |
 | Davidson → HatEval | .704 | .605 | .635 | **.771** | <ins>.747</ins>* | Agreement ST (.771) |
-| HatEval → Davidson | <ins>.703</ins> | .692 | .703† | .677 | **.806*** | LLM distill (.806) |
+| HatEval → Davidson | <ins>.703</ins> | .692 | .703† | .677 | **.806*** | Tri-training (.855) |
 | Davidson → HateXplain | .690 | .666 | .715 | **.771** | <ins>.728</ins>* | Agreement ST (.771) |
 | HateXplain → Davidson | .612 | .692 | .585 | **.872** | <ins>.865</ins>* | Agreement ST (.872) |
-| HatEval → HateXplain | .669 | .666 | .669† | <ins>.720</ins> | **.721*** | LLM distill (.721) |
+| HatEval → HateXplain | .669 | .666 | .669† | <ins>.720</ins> | **.721*** | Tri-training (.738) |
 | HateXplain → HatEval | .655 | .605 | .573 | **.754** | <ins>.731</ins>* | Agreement ST (.754) |
-| Mean | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.782) |
+| Mean | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.793) |
 
 LaTeX: [`paper/tableS1_olmo_zero_label.tex`](paper/tableS1_olmo_zero_label.tex)
 
 ## Table S2
 
-**OLMo teachers: crossover per transfer.** Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval→HateXplain crossing at 800 clears the reference by less than 0.001 and becomes robust at the next budget.
+**OLMo teachers: crossover per transfer.** Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval→HateXplain crossing at 800 clears the reference by less than 0.001 AUC. The gain reaches at least 0.001 AUC at 1,000 labels. For OLMo-1B, tri-training is the reference on the two HatEval-source transfers (Table S1).
 
 | Source → target | Best zero-label | AUC | Raw teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
 |---|---|---|---|---|---|---|---|
@@ -231,11 +231,11 @@ LaTeX: [`paper/tableS1_olmo_zero_label.tex`](paper/tableS1_olmo_zero_label.tex)
 | Mean | Per-transfer best | <ins>.887</ins> | 200–800 | 200–800 | **.912** | **+.025** | — |
 | *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |  |
 | Davidson → HatEval | Agreement ST | <ins>.771</ins> | 200 | 400 | **.843** | **+.072** | LLM distill + random |
-| HatEval → Davidson | LLM distill | <ins>.806</ins> | 200 | 200 | **.971** | **+.165** | LLM distill + JSD |
+| HatEval → Davidson | Tri-training | <ins>.855</ins> | 200 | 200 | **.971** | **+.116** | LLM distill + JSD |
 | Davidson → HateXplain | Agreement ST | <ins>.771</ins> | 200 | 400 | **.876** | **+.105** | LLM distill + JSD |
 | HateXplain → Davidson | Agreement ST | <ins>.872</ins> | 200 | 200 | **.967** | **+.095** | LLM distill + JSD |
-| HatEval → HateXplain | LLM distill | <ins>.721</ins> | 200 | 200 | **.876** | **+.155** | LLM distill + JSD |
+| HatEval → HateXplain | Tri-training | <ins>.738</ins> | 200 | 200 | **.876** | **+.138** | LLM distill + JSD |
 | HateXplain → HatEval | Agreement ST | <ins>.754</ins> | 200 | 400 | **.822** | **+.068** | LLM distill + random |
-| Mean | Per-transfer best | <ins>.782</ins> | 200 | 200–400 | **.892** | **+.110** | — |
+| Mean | Per-transfer best | <ins>.793</ins> | 200 | 200–400 | **.892** | **+.099** | — |
 
 LaTeX: [`paper/tableS2_olmo_crossover.tex`](paper/tableS2_olmo_crossover.tex)

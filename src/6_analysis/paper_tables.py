@@ -224,7 +224,7 @@ def parts(T, TX):
 # one-sample t-test over the three distillation seeds against the raw AUC, Holm within each block; B× on the 200-label
 # grid over the arms run (LLM distill + JSD / random / teacher entropy); gain = difference of the rounded cells.
 ARMN = {'jsd': 'LLM distill + JSD', 'random': 'LLM distill + random', 'llama_entropy': 'LLM distill + teacher entropy'}
-REFN = {'raw teacher': 'Raw teacher', 'agreement ST': 'Agreement ST', 'LLM distill': 'LLM distill', 'source BERT': 'Source BERT'}
+REFN = {'raw teacher': 'Raw teacher', 'agreement ST': 'Agreement ST', 'source BERT': 'Source BERT'}
 GROUPS = [S.BENCH[0:2], S.BENCH[2:4], S.BENCH[4:6]]
 
 
@@ -256,6 +256,7 @@ def merged_blocks(T, TX, lo_t):
         for gi, g in enumerate(groups):
             for pair in g:
                 r = by[pair]; k = rows.index(r)
+                ref_name = REFN.get(r['ref_name'], r['ref_name'])
                 b = bst.get(pair); show_b = None if b is None and pair not in dag else (r['src'] if pair in dag else b)
                 cand = {'src': r['src'], 'raw': r['raw'], 'agr': r['agr'], 'dist': r['dist']}
                 if pair not in dag and b is not None: cand['bst'] = b
@@ -271,7 +272,7 @@ def merged_blocks(T, TX, lo_t):
                 if 'bst' in cand: bcell = cell('bst', b)
                 t3.append(' & '.join(P(x) for x in (pair_name(pair), cell('src', r['src']), cell('raw', r['raw']), bcell,
                                                        cell('agr', r['agr']), cell('dist', r['dist']),
-                                                       f"{REFN[r['ref_name']]} ({f3(r['ref'])})")) + ' \\\\')
+                                                       f"{ref_name} ({f3(r['ref'])})")) + ' \\\\')
                 h = r['env'][2000]; gain = round(h, 3) - round(r['ref'], 3); gains.append(gain)
                 c = S.curves(S.load_runs(d, pair)); arm = max(c, key=lambda a: c[a][0][2000])
                 bxr = S.cross(r['env'], r['raw']); bxR = r['bx_env']
@@ -279,7 +280,7 @@ def merged_blocks(T, TX, lo_t):
                     if bx is not None and r['env'][bx] - ref < 0.001: notes.append(f"{title}: {pair} at {bx} (+{r['env'][bx] - ref:.4f})")
                 fmtb = lambda v: '\\(>\\)2,000' if v is None else f'{v:,}'
                 win = h > r['ref']
-                t4.append(' & '.join(P(x) for x in (pair_name(pair), REFN[r['ref_name']], f"\\underline{{{f3(r['ref'])}}}",
+                t4.append(' & '.join(P(x) for x in (pair_name(pair), ref_name, f"\\underline{{{f3(r['ref'])}}}",
                                                        fmtb(bxr), fmtb(bxR), (f'\\textbf{{{f3(h)}}}' if win else f3(h)),
                                                        (f'\\textbf{{{gain:+.3f}}}' if win else f'{gain:+.3f}').replace('0.', '.', 1),
                                                        ARMN[arm])) + ' \\\\')
@@ -332,7 +333,7 @@ def block_rows(rows, d, title, wrap, raw_name, ent_name, bst, dag):
     from scipy import stats
     dist_seeds = {r['pair']: [x['pure_st']['llama_conf']['traj'][-1]['auc'] for x in S.load_runs(d, r['pair'])] for r in rows}
     p_adj = holm([stats.ttest_1samp(dist_seeds[r['pair']], r['raw']).pvalue for r in rows])
-    refn = {'raw teacher': raw_name, 'agreement ST': 'Agreement ST', 'LLM distill': 'LLM distill', 'source BERT': 'Source BERT'}
+    refn = {**REFN, 'raw teacher': raw_name}
     armn = {'jsd': 'LLM distill + JSD', 'random': 'LLM distill + random', 'llama_entropy': 'LLM distill + ' + ent_name + ' entropy'}
     head = '\\textit{' + title + '}'
     t3 = ['\\multicolumn{7}{l}{' + wrap(head) + '} \\\\']; t4 = ['\\multicolumn{8}{l}{' + wrap(head) + '} \\\\']
@@ -342,6 +343,7 @@ def block_rows(rows, d, title, wrap, raw_name, ent_name, bst, dag):
     for g in groups:
         for pair in g:
             r = by[pair]; k = rows.index(r); b = bst.get(pair)
+            ref_name = refn.get(r['ref_name'], r['ref_name'])
             cand = {'src': r['src'], 'raw': r['raw'], 'agr': r['agr'], 'dist': r['dist']}
             if pair not in dag and b is not None: cand['bst'] = b
             rank = sorted(cand, key=cand.get, reverse=True)
@@ -356,7 +358,7 @@ def block_rows(rows, d, title, wrap, raw_name, ent_name, bst, dag):
             else: bcell = '--'
             t3.append(' & '.join(wrap(x) for x in (pair_name(pair), cell('src', r['src']), cell('raw', r['raw']), bcell,
                                                    cell('agr', r['agr']), cell('dist', r['dist']),
-                                                   f"{refn[r['ref_name']]} ({f3(r['ref'])})")) + ' \\\\')
+                                                   f"{ref_name} ({f3(r['ref'])})")) + ' \\\\')
             h = r['env'][2000]; gain = round(h, 3) - round(r['ref'], 3); gains.append(gain)
             c = S.curves(S.load_runs(d, pair)); arm = max(c, key=lambda a: c[a][0][2000])
             bxr = S.cross(r['env'], r['raw']); bxR = r['bx_env']
@@ -364,7 +366,7 @@ def block_rows(rows, d, title, wrap, raw_name, ent_name, bst, dag):
                 if bx is not None and r['env'][bx] - ref < 0.001: notes.append(f'{title}: {pair} at {bx}')
             fb = lambda v: '\\(>\\)2,000' if v is None else f'{v:,}'
             win = h > r['ref']; gs = f'{gain:+.3f}'.replace('0.', '.', 1)
-            t4.append(' & '.join(wrap(x) for x in (pair_name(pair), refn[r['ref_name']], '\\underline{' + f3(r['ref']) + '}',
+            t4.append(' & '.join(wrap(x) for x in (pair_name(pair), ref_name, '\\underline{' + f3(r['ref']) + '}',
                                                    fb(bxr), fb(bxR), ('\\textbf{' + f3(h) + '}') if win else f3(h),
                                                    ('\\textbf{' + gs + '}') if win else gs, armn[arm])) + ' \\\\')
         t3.append('\\midrule'); t4.append('\\midrule')

@@ -7,24 +7,29 @@ Part 1 — weaker teachers on the six benchmark transfers (Tables 3-5 format), p
 Part 2 — ToxiGen targets (Dolma-clean split), per source x teacher: results/toxigen/<labeler>/,
   label-only = run28/toxigen/labelonly.
 
-Definitions = the paper's: AUC = 3-seed mean; reference = best zero-label policy per transfer (raw teacher,
-agreement self-training, LLM distillation, and — new, matters only for weak teachers — the source BERT itself);
+The paper reports mean AUC over three seeds and uses the best evaluated zero-label policy as the reference for each transfer.
+On the six benchmark transfers, the candidates include BERT self-training and the four prior-work baselines.
 B× = first budget on the 200-label grid whose 3-seed mean AUC exceeds the reference; "best rule" = per-budget maximum
 over the hybrid rules run (JSD, random, teacher entropy), "random" = the fixed rule.
 Purchase audit (meta-review W1, per teacher): share of purchased examples whose teacher label is wrong
 (1 - teacher_acc_on_pick), and share that replace a wrong pseudo-label (n_pick_pseudo_wrong / n_gold), pooled over
 transfers, seeds and budgets. Missing runs are reported as missing, never filled in.
 
-  python3 src/6_analysis/results_summary.py      # prints, and writes camera_ready/08_RESULTS_SUMMARY.md
+  python3 src/6_analysis/results_summary.py      # prints, and writes tables/generated/results_summary.md
 """
 import glob, json, os
+from statistics import mean
+
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
+
+from appendix_tables import baseline_vals, pooled_vals
 
 R = 'results'; D = 'data/textfree'
 BENCH = ['davidson_to_hateval', 'hateval_to_davidson', 'davidson_to_hatexplain', 'hatexplain_to_davidson',
          'hateval_to_hatexplain', 'hatexplain_to_hateval']
-TEACHERS = [('LLaMA-3', 'llama3raw', f'{R}/zero_label_and_hybrid/llama3raw'),
+LLAMA3_RUNS = f'{R}/zero_label_and_hybrid/llama3raw'
+TEACHERS = [('LLaMA-3', 'llama3raw', LLAMA3_RUNS),
             ('OLMo-7B-Instruct', 'olmo7biraw', f'{R}/zero_label_and_hybrid/olmo7biraw'),
             ('OLMo-1B-Instruct', 'olmo1biraw', f'{R}/zero_label_and_hybrid/olmo1biraw')]
 RULES = ['jsd', 'random', 'llama_entropy']
@@ -61,6 +66,22 @@ def mean_last(R_, arm):
     v = [r['pure_st'][arm]['traj'][-1].get('auc') for r in R_ if arm in r.get('pure_st', {})]
     v = [x for x in v if x is not None]
     return (float(np.mean(v)), len(v)) if v else (None, 0)
+
+
+def best_zero_label(pair, candidates):
+    """Select the strongest evaluated policy at full AUC precision."""
+    if pair in BENCH:
+        baseline_runs = {
+            'Multi-source pooling': pooled_vals(pair),
+            'DAPT/TAPT': baseline_vals('dapt_tapt', pair),
+            'UDALM': baseline_vals('udalm', pair),
+            'Tri-training': baseline_vals('tri_training', pair),
+        }
+        baselines = {name: mean(aucs) for name, aucs in baseline_runs.items() if aucs}
+        candidates = {**candidates, **baselines}
+    scores = {name: auc for name, auc in candidates.items() if auc is not None and not np.isnan(auc)}
+    best = max(scores, key=scores.get)
+    return best, scores[best]
 
 
 def curves(R_):
@@ -102,9 +123,10 @@ def summarize(name, tag, d, pairs, labelonly):
                 if len(r.get('pure_st', {}).get('llama_conf', {}).get('traj', [])) > 1]
         pacc = [x for x in pacc if x is not None]
         raw = raw_auc(tag, tgt)
-        cand = {'raw teacher': raw, 'agreement ST': agr, 'LLM distill': dist, 'source BERT': src_auc}
-        cand = {k: v for k, v in cand.items() if v is not None and not np.isnan(v)}
-        ref_name = max(cand, key=cand.get); ref = cand[ref_name]
+        candidates = {'raw teacher': raw, 'agreement ST': agr, 'LLM distill': dist, 'source BERT': src_auc}
+        if pair in BENCH:
+            candidates['BERT ST'] = mean_last(load_runs(LLAMA3_RUNS, pair), 'bert_conf')[0]
+        ref_name, ref = best_zero_label(pair, candidates)
         c = curves(R_)
         env = {b: max(c[r][0][b] for r in c) for b in c['random'][0]} if 'random' in c else {}
         lo = labelonly.get(pair)

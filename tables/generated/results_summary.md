@@ -36,12 +36,12 @@ Purchase audit, rule llama_entropy: teacher label wrong on 35.2% of purchases; 2
 | transfer | seeds | source BERT | raw teacher | distill | kept pseudo-label acc. | best zero-label | B× best rule | B× random | B× label-only | hybrid @2,000 | gain |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | davidson_to_hateval | 3 | .704 | .605 | .747 | .49 | .771 (agreement ST) | 400 | 400 | 400 | .843 | .072 |
-| hateval_to_davidson | 3 | .703 | .692 | .806 | .70 | .806 (LLM distill) | 200 | 200 | 600 | .971 | .165 |
+| hateval_to_davidson | 3 | .703 | .692 | .806 | .70 | .855 (Tri-training) | 200 | 200 | 800 | .971 | .116 |
 | davidson_to_hatexplain | 3 | .690 | .666 | .728 | .59 | .771 (agreement ST) | 400 | 400 | 600 | .876 | .106 |
 | hatexplain_to_davidson | 3 | .612 | .692 | .865 | .70 | .872 (agreement ST) | 200 | 200 | 400 | .967 | .095 |
-| hateval_to_hatexplain | 3 | .669 | .666 | .721 | .59 | .721 (LLM distill) | 200 | 200 | 200 | .876 | .154 |
+| hateval_to_hatexplain | 3 | .669 | .666 | .721 | .59 | .738 (Tri-training) | 200 | 200 | 400 | .876 | .138 |
 | hatexplain_to_hateval | 3 | .655 | .605 | .731 | .49 | .754 (agreement ST) | 400 | 400 | 200 | .822 | .067 |
-Mean over 6 transfers: raw .654, distill .766, best zero-label .782; best rule @200 .800, best rule @1000 .862, best rule @2000 .892; random @200 .797, random @1000 .854, random @2000 .888
+Mean over 6 transfers: raw .654, distill .766, best zero-label .793; best rule @200 .800, best rule @1000 .862, best rule @2000 .892; random @200 .797, random @1000 .854, random @2000 .888
 Purchase audit, rule jsd: teacher label wrong on 60.9% of purchases; 33.5% replace a wrong pseudo-label.
 Purchase audit, rule random: teacher label wrong on 44.2% of purchases; 25.4% replace a wrong pseudo-label.
 Purchase audit, rule llama_entropy: teacher label wrong on 47.4% of purchases; 9.6% replace a wrong pseudo-label.

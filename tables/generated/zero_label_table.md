@@ -28,12 +28,12 @@
 | Transfer | Source BERT | Raw teacher | BERT ST | Agreement ST | LLM distill | Best zero-label |
 |---|---|---|---|---|---|---|
 | davidson_to_hateval | .704 | .605 | .635 | .771 | .747 | .771 (agreement ST) |
-| hateval_to_davidson | .703 | .692 | .703† | .677 | .806 | .806 (LLM distill) |
+| hateval_to_davidson | .703 | .692 | .703† | .677 | .806 | .855 (Tri-training) |
 | davidson_to_hatexplain | .690 | .666 | .715 | .771 | .728 | .771 (agreement ST) |
 | hatexplain_to_davidson | .612 | .692 | .585 | .872 | .865 | .872 (agreement ST) |
-| hateval_to_hatexplain | .669 | .666 | .669† | .720 | .721 | .721 (LLM distill) |
+| hateval_to_hatexplain | .669 | .666 | .669† | .720 | .721 | .738 (Tri-training) |
 | hatexplain_to_hateval | .655 | .605 | .573 | .754 | .731 | .754 (agreement ST) |
-| mean | .672 | .654 | .647 | .761 | .766 | .782 (per-transfer best) |
+| mean | .672 | .654 | .647 | .761 | .766 | .793 (per-transfer best) |
 
 † BERT self-training did not start (no target example passed the 0.85 threshold): the cell equals source BERT, as in the paper.
 

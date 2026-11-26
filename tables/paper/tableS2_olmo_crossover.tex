@@ -23,17 +23,17 @@ Mean & Per-transfer best & \underline{.887} & 200--800 & 200--800 & \textbf{.912
 \midrule
 \multicolumn{8}{l}{\textit{OLMo-1B-0724-Instruct teacher}} \\
 Davidson \(\rightarrow\) HatEval & Agreement ST & \underline{.771} & 200 & 400 & \textbf{.843} & \textbf{+.072} & LLM distill + random \\
-HatEval \(\rightarrow\) Davidson & LLM distill & \underline{.806} & 200 & 200 & \textbf{.971} & \textbf{+.165} & LLM distill + JSD \\
+HatEval \(\rightarrow\) Davidson & Tri-training & \underline{.855} & 200 & 200 & \textbf{.971} & \textbf{+.116} & LLM distill + JSD \\
 \midrule
 Davidson \(\rightarrow\) HateXplain & Agreement ST & \underline{.771} & 200 & 400 & \textbf{.876} & \textbf{+.105} & LLM distill + JSD \\
 HateXplain \(\rightarrow\) Davidson & Agreement ST & \underline{.872} & 200 & 200 & \textbf{.967} & \textbf{+.095} & LLM distill + JSD \\
 \midrule
-HatEval \(\rightarrow\) HateXplain & LLM distill & \underline{.721} & 200 & 200 & \textbf{.876} & \textbf{+.155} & LLM distill + JSD \\
+HatEval \(\rightarrow\) HateXplain & Tri-training & \underline{.738} & 200 & 200 & \textbf{.876} & \textbf{+.138} & LLM distill + JSD \\
 HateXplain \(\rightarrow\) HatEval & Agreement ST & \underline{.754} & 200 & 400 & \textbf{.822} & \textbf{+.068} & LLM distill + random \\
 \midrule
-Mean & Per-transfer best & \underline{.782} & 200 & 200--400 & \textbf{.892} & \textbf{+.110} & --- \\
+Mean & Per-transfer best & \underline{.793} & 200 & 200--400 & \textbf{.892} & \textbf{+.099} & --- \\
 \bottomrule
 \end{tabular}}
-\caption{Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table~\ref{tab:crossover-results}). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval\(\rightarrow\)HateXplain crossing at 800 clears the reference by less than 0.001 and becomes robust at the next budget.}
+\caption{Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table~\ref{tab:crossover-results}). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval\(\rightarrow\)HateXplain crossing at 800 clears the reference by less than 0.001 AUC. The gain reaches at least 0.001 AUC at 1,000 labels. For OLMo-1B, tri-training is the reference on the two HatEval-source transfers (Table~\ref{tab:app-olmo-zero}).}
 \label{tab:app-olmo-paid}
 \end{table*}
