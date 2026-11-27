@@ -52,7 +52,7 @@ python src/6_analysis/results_summary.py      # all teachers, three hybrid rules
 python src/6_analysis/selection_audit.py      # Sec. 5.2: purchased labels that replace wrong pseudo-labels
 python src/6_analysis/toxigen_numbers.py      # App. C: ToxiGen counts, teacher AUC intervals, hybrid vs label-only
 python src/6_analysis/fp32_check.py           # App. A: float32 output-layer check
-python src/6_analysis/figure1_pipeline.py     # Figure 1 -> figures/fig1_pipeline.pdf
+python src/6_analysis/figure1_pipeline.py     # Figure 1 -> figures/fig1_pipeline.{pdf,png} (requires Arial)
 ```
 
 These read only `results/` and the label and score columns of `data/textfree/`. Conventions: every cell is a mean over
