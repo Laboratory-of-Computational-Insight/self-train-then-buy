@@ -4,19 +4,19 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrrr}
 \toprule
-Source \(\rightarrow\) target & Best zero-label & AUC & Raw teacher \(B_{\times}\) & Best zero-label \(B_{\times}\) & Hybrid @2,000 & Gain @2,000 & Best @2,000 arm \\
+Source \(\rightarrow\) target & Best zero-label & AUC & Teacher \(B_{\times}\) & Best zero-label \(B_{\times}\) & Hybrid @2,000 & Gain @2,000 & Best @2,000 arm \\
 \midrule
 \multicolumn{8}{l}{\textit{LLaMA-3-8B-Instruct teacher}} \\
-Davidson \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
-HatEval \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
-HateXplain \(\rightarrow\) ToxiGen & Raw LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).047 & LLM distill + LLaMA entropy \\
+Davidson \(\rightarrow\) ToxiGen & LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
+HatEval \(\rightarrow\) ToxiGen & LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).056 & LLM distill + LLaMA entropy \\
+HateXplain \(\rightarrow\) ToxiGen & LLaMA & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).047 & LLM distill + LLaMA entropy \\
 \midrule
 Mean & Per-transfer best & \underline{.915} & \(>\)2,000 & \(>\)2,000 & .862 & \(-\).053 & --- \\
 \midrule
 \multicolumn{8}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
-Davidson \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).011 & LLM distill + OLMo entropy \\
-HatEval \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .857 & \(-\).013 & LLM distill + OLMo entropy \\
-HateXplain \(\rightarrow\) ToxiGen & Raw OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).002 & LLM distill + OLMo entropy \\
+Davidson \(\rightarrow\) ToxiGen & OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .859 & \(-\).011 & LLM distill + OLMo entropy \\
+HatEval \(\rightarrow\) ToxiGen & OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .857 & \(-\).013 & LLM distill + OLMo entropy \\
+HateXplain \(\rightarrow\) ToxiGen & OLMo & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .868 & \(-\).002 & LLM distill + OLMo entropy \\
 \midrule
 Mean & Per-transfer best & \underline{.870} & \(>\)2,000 & \(>\)2,000 & .861 & \(-\).009 & --- \\
 \midrule

@@ -38,7 +38,7 @@ def main():
         cross = next((b for b in sorted(curve) if curve[b] > ref), None)
         print(f'| {pair} | {f3(m0)} | {f3(llama)} | {f3(distill)} | {f3(ref)} ({ref_name}) | {f3(curve[200])} '
               f'| {f3(curve[1000])} | {f3(curve[2000])} | {cross if cross else ">2,000"} '
-              f'| {"+" if curve[2000] >= ref else "-"}{f3(abs(curve[2000] - ref))} |')
+              f'| {round(curve[2000], 3) - round(ref, 3):+.3f} |'.replace('0.', '.', 1))     # paper convention: difference of printed values
     print('\nB× = first budget at which the hybrid exceeds the best zero-label policy on this test set; '
           'Source BERT = the source-only model of the transfer\'s source dataset.')
 

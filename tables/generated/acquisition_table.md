@@ -10,7 +10,7 @@
 | Hybrid (best evaluated, LLM-distillation first stage) | .869 | .894 | .913 | 0.91348 |
 | Label-only (random) | .765 | .852 | .891 | 0.89104 |
 
-# Table 6, hybrid with the teacher-entropy rule at 2,000 labels: mean ± sample SD over seeds
+# Table S1, hybrid with the teacher-entropy rule at 2,000 labels: mean ± sample SD over seeds
 
 | davidson_to_hateval | hateval_to_davidson | davidson_to_hatexplain | hatexplain_to_davidson | hateval_to_hatexplain | hatexplain_to_hateval | mean |
 |---|---|---|---|---|---|---|

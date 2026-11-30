@@ -57,7 +57,7 @@ LLaMA labelling run and serves only as the text, label and split source for the 
 | Davidson et al. (2017) | github.com/t-davidson/hate-speech-and-offensive-language | see that repository |
 | HateXplain (Mathew et al., 2021) | github.com/hate-alert/HateXplain | see that repository |
 | HatEval (Basile et al., 2019) | SemEval-2019 Task 5 organizers | usage agreement; text not redistributable |
-| ToxiGen (Hartvigsen et al., 2022) | huggingface.co/datasets/toxigen/toxigen-data (`annotated`, revision ea082a89) | gated; accept its terms on the Hub |
+| ToxiGen (Hartvigsen et al., 2022) | huggingface.co/datasets/toxigen/toxigen-data (`annotated`, revision ea082a89) | public on the Hub; see the dataset card for its terms |
 
 The labels, scores and split assignments in `data/textfree/` are derived from these corpora and are shared for
 research reproducibility under the same terms.

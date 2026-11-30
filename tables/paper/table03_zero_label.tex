@@ -1,30 +1,30 @@
-\begin{table*}[tp]
+\begin{table*}[t]
 \centering
 \small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrl}
 \toprule
-Source \(\rightarrow\) target & Source BERT & Raw teacher & BERT ST &
+Source \(\rightarrow\) target & Source BERT & Teacher & BERT ST &
 Agreement ST & LLM distill & Best zero-label policy \\
 \midrule
 \multicolumn{7}{l}{\textit{LLaMA-3-8B-Instruct teacher}} \\
-Davidson \(\rightarrow\) HatEval & .704 & \textbf{.799}\(^{*}\) & .635 & .714 & \underline{.771} & Raw LLaMA (.799) \\
+Davidson \(\rightarrow\) HatEval & .704 & \textbf{.799}\(^{*}\) & .635 & .714 & \underline{.771} & LLaMA (.799) \\
 HatEval \(\rightarrow\) Davidson & .703 & \underline{.945} & .703\(^{\dagger}\) & .754 & \textbf{.967}\(^{*}\) & LLM distill (.967) \\
 \midrule
-Davidson \(\rightarrow\) HateXplain & .690 & \textbf{.877}\(^{*}\) & .715 & .818 & \underline{.849} & Raw LLaMA (.877) \\
+Davidson \(\rightarrow\) HateXplain & .690 & \textbf{.877}\(^{*}\) & .715 & .818 & \underline{.849} & LLaMA (.877) \\
 HateXplain \(\rightarrow\) Davidson & .612 & \underline{.945} & .585 & .945 & \textbf{.966}\(^{*}\) & LLM distill (.966) \\
 \midrule
-HatEval \(\rightarrow\) HateXplain & .669 & \textbf{.877}\(^{*}\) & .669\(^{\dagger}\) & .724 & \underline{.844} & Raw LLaMA (.877) \\
-HateXplain \(\rightarrow\) HatEval & .655 & \textbf{.799}\(^{*}\) & .573 & .715 & \underline{.767} & Raw LLaMA (.799) \\
+HatEval \(\rightarrow\) HateXplain & .669 & \textbf{.877}\(^{*}\) & .669\(^{\dagger}\) & .724 & \underline{.844} & LLaMA (.877) \\
+HateXplain \(\rightarrow\) HatEval & .655 & \textbf{.799}\(^{*}\) & .573 & .715 & \underline{.767} & LLaMA (.799) \\
 \midrule
 Mean & .672 & \underline{.874} & .647 & .778 & .861 & Per-transfer best (.881) \\
 \midrule
-\multicolumn{7}{l}{\textit{OLMo teachers: mean over the six transfers (per transfer in Supplementary Table~\ref{tab:app-olmo-zero})}} \\
+\multicolumn{7}{l}{\textit{OLMo teachers: mean over the six transfers (per transfer in Table~\ref{tab:app-olmo-zero})}} \\
 OLMo-7B-0724-Instruct & .672 & .873 & .647 & .784 & \underline{.875} & Per-transfer best (.887) \\
 OLMo-1B-0724-Instruct & .672 & .654 & .647 & .761 & \underline{.766} & Per-transfer best (.793) \\
 \bottomrule
 \end{tabular}
 }
-\caption{Target-test AUC of the zero-human-label policies (``zero-label'' in the tables). BERT ST and agreement ST select BERT pseudo-labels by BERT confidence or by BERT--teacher JSD agreement and report the final of six rounds; LLM distillation trains one round on the teacher's confident labels. Raw teacher is the mean of ten prompt probabilities, with no target-label calibration. Bold and underline mark the best and second-best policy per transfer; in mean rows, underline marks the best policy and the last column averages the best policy of each transfer; ties at three decimals are broken at full precision. \(^{*}\)~Winner of raw teacher versus LLM distillation, significant after Holm correction over the six transfers (test in Appendix~\ref{sec:appendix}). \(^{\dagger}\)~Self-training did not start: no target example passed the 0.85 confidence threshold, so the cell equals source BERT. Midrules group the two directions of each dataset pair.}
+\caption{Target-test AUC of the zero-human-label policies (``zero-label'' in the tables). BERT self-training (ST) uses high-confidence BERT pseudo-labels. Agreement ST uses BERT pseudo-labels where BERT and the teacher disagree least (low JSD). For both, we report the final AUC after up to six rounds. LLM distillation fine-tunes BERT once on high-confidence teacher pseudo-labels. For each teacher, we compute AUC directly from its predicted hate-speech probabilities \(q(x)\). Bold and underline mark the best and second-best policy per transfer. In mean rows, underline marks the best policy and the last column averages the per-transfer best AUCs. We break ties at full precision. Midrules group reciprocal transfers. \protect\newline \(^{*}\)~Higher of the teacher and LLM distillation AUCs (Holm-adjusted \(p<0.05\) across six transfers, Appendix~\ref{sec:appendix}). \protect\newline \(^{\dagger}\)~No target example met BERT's 0.85 confidence threshold, so we report the source BERT AUC.}
 \label{tab:free-results}
 \end{table*}

@@ -7,7 +7,7 @@ Category & Policy & Human labels & Target supervision & Purpose \\
 \midrule
 \multirow{2}{*}{No adaptation}
 & Source transfer & 0 & None & Cross-dataset baseline \\
-& Raw LLaMA & 0 & LLaMA predictions & Teacher baseline \\
+& LLaMA & 0 & LLaMA predictions & Teacher baseline \\
 \midrule
 \multirow{3}{*}{\shortstack{Zero-human-label\\adaptation}}& BERT self-training & 0 & BERT confidence + labels & Self-adaptation \\
 & Agreement self-training & 0 & BERT--LLaMA agreement + BERT labels & Agreement filtering \\
@@ -21,7 +21,6 @@ Acquisition study
 & Acquisition ablation & 200--2,000 & JSD, symmetric KL, BERT/LLaMA entropy, random & Effect of acquisition rule \\
 \bottomrule
 \end{tabular}
-\caption{Experimental conditions. All paid policies start from the same source model and use the same
-adaptation pool and maximum annotation budget.}
+\caption{Experimental conditions. All paid policies start from the same source model and use the same adaptation pool and maximum annotation budget.}
 \label{tab:experiment-map}
 \end{table*}

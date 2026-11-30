@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table 5 (LLaMA-3 columns), the teacher-entropy row of Table 6, and the printed gains of Table 4, from the shipped
+"""Table 5 (LLaMA-3 columns), the teacher-entropy row of Table S1, and the printed gains of Table 4, from the shipped
 run outputs.
 
   results/zero_label_and_hybrid/llama3raw/<pair>_s<seed>.json   hybrid arms, hybrid.<first stage>__<rule>.phase2
@@ -65,7 +65,7 @@ def main():
         vals = [fn(b) for b in BUDGETS]
         print(f'| {name} | ' + ' | '.join(f3(v) for v in vals) + f' | {vals[-1]:.5f} |')
 
-    print('\n# Table 6, hybrid with the teacher-entropy rule at 2,000 labels: mean ± sample SD over seeds\n')
+    print('\n# Table S1, hybrid with the teacher-entropy rule at 2,000 labels: mean ± sample SD over seeds\n')
     cells = [(hybrid(p, 'llama_conf__llama_entropy', 2000), hybrid(p, 'llama_conf__llama_entropy', 2000,
                                                                    lambda v: float(np.std(v, ddof=1)))) for p in PAIRS]
     print('| ' + ' | '.join(PAIRS) + ' | mean |')

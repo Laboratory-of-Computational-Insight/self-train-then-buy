@@ -20,6 +20,6 @@ Hybrid (symmetric KL) & .869\,{\tiny$\pm$.002} & .875\,{\tiny$\pm$.008} & .972\,
 Hybrid (LLaMA entropy) & .848\,{\tiny$\pm$.002} & .903\,{\tiny$\pm$.002} & .972\,{\tiny$\pm$.002} & .899\,{\tiny$\pm$.003} & .969\,{\tiny$\pm$.002} & .839\,{\tiny$\pm$.004} & .905 \\
 \bottomrule
 \end{tabular}
-\caption{Seed-level variability. Every adaptation run is repeated with seeds 42, 43, and 44; cells give the mean and standard deviation across those runs, and the final column the mean across the six transfers. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. The source model is a single checkpoint per source dataset and the raw teacher score is deterministic, so neither has seed variance. Two BERT-ST cells (HatEval-source transfers) report the unadapted source model, since no target example passed the confidence filter.}
+\caption{Seed-level variability. Every adaptation run is repeated with seeds 42, 43, and 44; cells give the mean and standard deviation across those runs, and the final column the mean across the six transfers. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. The source model is a single checkpoint per source dataset and the teacher score is deterministic, so neither has seed variance. Two BERT-ST cells (HatEval-source transfers) report the unadapted source model, since no target example passed the confidence filter.}
 \label{tab:app-seeds}
 \end{table*}

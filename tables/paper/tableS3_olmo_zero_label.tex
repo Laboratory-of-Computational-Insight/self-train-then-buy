@@ -4,17 +4,17 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrl}
 \toprule
-Source \(\rightarrow\) target & Source BERT & Raw teacher & BERT ST & Agreement ST & LLM distill & Best zero-label policy \\
+Source \(\rightarrow\) target & Source BERT & Teacher & BERT ST & Agreement ST & LLM distill & Best zero-label policy \\
 \midrule
 \multicolumn{7}{l}{\textit{OLMo-7B-0724-Instruct teacher}} \\
-Davidson \(\rightarrow\) HatEval & .704 & \textbf{.820} & .635 & .746 & \underline{.820} & Raw OLMo (.820) \\
+Davidson \(\rightarrow\) HatEval & .704 & \textbf{.820} & .635 & .746 & \underline{.820} & OLMo (.820) \\
 HatEval \(\rightarrow\) Davidson & .703 & \underline{.924} & .703\(^{\dagger}\) & .770 & \textbf{.966}\(^{*}\) & LLM distill (.966) \\
 \midrule
-Davidson \(\rightarrow\) HateXplain & .690 & \textbf{.875}\(^{*}\) & .715 & .807 & \underline{.845} & Raw OLMo (.875) \\
+Davidson \(\rightarrow\) HateXplain & .690 & \textbf{.875}\(^{*}\) & .715 & .807 & \underline{.845} & OLMo (.875) \\
 HateXplain \(\rightarrow\) Davidson & .612 & .924 & .585 & \underline{.937} & \textbf{.965}\(^{*}\) & LLM distill (.965) \\
 \midrule
-HatEval \(\rightarrow\) HateXplain & .669 & \textbf{.875}\(^{*}\) & .669\(^{\dagger}\) & .725 & \underline{.840} & Raw OLMo (.875) \\
-HateXplain \(\rightarrow\) HatEval & .655 & \textbf{.820}\(^{*}\) & .573 & .719 & \underline{.814} & Raw OLMo (.820) \\
+HatEval \(\rightarrow\) HateXplain & .669 & \textbf{.875}\(^{*}\) & .669\(^{\dagger}\) & .725 & \underline{.840} & OLMo (.875) \\
+HateXplain \(\rightarrow\) HatEval & .655 & \textbf{.820}\(^{*}\) & .573 & .719 & \underline{.814} & OLMo (.820) \\
 \midrule
 Mean & .672 & .873 & .647 & .784 & \underline{.875} & Per-transfer best (.887) \\
 \midrule

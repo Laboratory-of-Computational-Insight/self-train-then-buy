@@ -9,18 +9,18 @@ release was built. Underlined: the zero-human-label reference; bold: as in the p
 | [1](#table-1) | Dataset statistics | `src/6_analysis/dataset_table.py` (split counts of `data/textfree/`) |
 | [2](#table-2) | Experimental conditions | (design table, no results) |
 | [3](#table-3) | Zero-human-label policies | `src/6_analysis/zero_label_table.py` (all teachers) |
-| [4](#table-4) | Crossover budgets and AUC at 2,000 labels | `src/6_analysis/crossover_table.py` (LLaMA-3), `acquisition_table.py` (printed gains), `results_summary.py` (OLMo), `official_hateval_table.py` (original HatEval test) |
+| [4](#table-4) | Crossover budgets and AUC at 2,000 labels | `src/6_analysis/crossover_table.py` (LLaMA-3), `paper_tables.py` (OLMo, `tab4_olmo_rows.tex`), `official_hateval_table.py` (original HatEval test) |
 | [5](#table-5) | Mean AUC by acquisition rule and budget | `src/6_analysis/acquisition_table.py` (LLaMA-3), `paper_tables.py` (`tab5_olmo.json`, OLMo) |
-| [6](#table-6) | Seed-level variability | `src/6_analysis/appendix_tables.py`, `acquisition_table.py` (teacher-entropy row) |
-| [7](#table-7) | Prior-work adaptation baselines | `src/6_analysis/appendix_tables.py` |
-| [8](#table-8) | ToxiGen target: zero-human-label policies | `src/6_analysis/paper_tables.py` (`tab_app_tox_zero.tex`) |
-| [9](#table-9) | ToxiGen target: paid adaptation | `src/6_analysis/paper_tables.py` (`tab_app_tox_paid.tex`) |
-| [S1](#table-s1) | OLMo teachers: zero-human-label policies per transfer | `src/6_analysis/paper_tables.py` (`tab3_olmo_rows.tex`) |
-| [S2](#table-s2) | OLMo teachers: crossover per transfer | `src/6_analysis/paper_tables.py` (`tab4_olmo_rows.tex`) |
+| [S1](#table-s1) | Seed-level variability | `src/6_analysis/appendix_tables.py`, `acquisition_table.py` (teacher-entropy row) |
+| [S2](#table-s2) | Prior-work adaptation baselines | `src/6_analysis/appendix_tables.py` |
+| [S3](#table-s3) | OLMo teachers: zero-human-label policies per transfer | `src/6_analysis/paper_tables.py` (`tab3_olmo_rows.tex`), `zero_label_table.py` |
+| [S4](#table-s4) | OLMo teachers: crossover per transfer | `src/6_analysis/paper_tables.py` (`tab4_olmo_rows.tex`) |
+| [S5](#table-s5) | ToxiGen target: zero-human-label policies | `src/6_analysis/paper_tables.py` (`tab_app_tox_zero.tex`) |
+| [S6](#table-s6) | ToxiGen target: paid adaptation | `src/6_analysis/paper_tables.py` (`tab_app_tox_paid.tex`) |
 
 ## Table 1
 
-**Dataset statistics.** Dataset statistics after binarization and filtering. The adaptation pool is unlabeled during training and serves as the source of pseudo-labels and purchased annotations.
+**Dataset statistics.** Dataset statistics after binarization and filtering. The adaptation pool is initially unlabeled and serves as the source of pseudo-labels and purchased annotations.
 
 | Dataset | Train | Adaptation pool | Test | Test hate (%) | Source and unit |
 |---|---|---|---|---|---|
@@ -37,7 +37,7 @@ LaTeX: [`paper/table01_data.tex`](paper/table01_data.tex)
 | Category | Policy | Human labels | Target supervision | Purpose |
 |---|---|---|---|---|
 | No adaptation | Source transfer | 0 | None | Cross-dataset baseline |
-|  | Raw LLaMA | 0 | LLaMA predictions | Teacher baseline |
+|  | LLaMA | 0 | LLaMA predictions | Teacher baseline |
 | Zero-human-label adaptation | BERT self-training | 0 | BERT confidence + labels | Self-adaptation |
 |  | Agreement self-training | 0 | BERT–LLaMA agreement + BERT labels | Agreement filtering |
 |  | LLM-to-BERT distillation | 0 | LLaMA confidence + labels | Teacher-to-student transfer |
@@ -49,19 +49,19 @@ LaTeX: [`paper/table02_conditions.tex`](paper/table02_conditions.tex)
 
 ## Table 3
 
-**Zero-human-label policies.** Target-test AUC of the zero-human-label policies (“zero-label” in the tables). BERT ST and agreement ST select BERT pseudo-labels by BERT confidence or by BERT–teacher JSD agreement and report the final of six rounds; LLM distillation trains one round on the teacher's confident labels. Raw teacher is the mean of ten prompt probabilities, with no target-label calibration. Bold and underline mark the best and second-best policy per transfer; in mean rows, underline marks the best policy and the last column averages the best policy of each transfer; ties at three decimals are broken at full precision. * Winner of raw teacher versus LLM distillation, significant after Holm correction over the six transfers (test in Appendix B). † Self-training did not start: no target example passed the 0.85 confidence threshold, so the cell equals source BERT. Midrules group the two directions of each dataset pair.
+**Zero-human-label policies.** Target-test AUC of the zero-human-label policies (“zero-label” in the tables). BERT self-training (ST) uses high-confidence BERT pseudo-labels. Agreement ST uses BERT pseudo-labels where BERT and the teacher disagree least (low JSD). For both, we report the final AUC after up to six rounds. LLM distillation fine-tunes BERT once on high-confidence teacher pseudo-labels. For each teacher, we compute AUC directly from its predicted hate-speech probabilities q(x). Bold and underline mark the best and second-best policy per transfer. In mean rows, underline marks the best policy and the last column averages the per-transfer best AUCs. We break ties at full precision. Midrules group reciprocal transfers. \protect\newline * Higher of the teacher and LLM distillation AUCs (Holm-adjusted p<0.05 across six transfers, Appendix B). \protect\newline † No target example met BERT's 0.85 confidence threshold, so we report the source BERT AUC.
 
-| Source → target | Source BERT | Raw teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
+| Source → target | Source BERT | Teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
 |---|---|---|---|---|---|---|
 | *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |
-| Davidson → HatEval | .704 | **.799*** | .635 | .714 | <ins>.771</ins> | Raw LLaMA (.799) |
+| Davidson → HatEval | .704 | **.799*** | .635 | .714 | <ins>.771</ins> | LLaMA (.799) |
 | HatEval → Davidson | .703 | <ins>.945</ins> | .703† | .754 | **.967*** | LLM distill (.967) |
-| Davidson → HateXplain | .690 | **.877*** | .715 | .818 | <ins>.849</ins> | Raw LLaMA (.877) |
+| Davidson → HateXplain | .690 | **.877*** | .715 | .818 | <ins>.849</ins> | LLaMA (.877) |
 | HateXplain → Davidson | .612 | <ins>.945</ins> | .585 | .945 | **.966*** | LLM distill (.966) |
-| HatEval → HateXplain | .669 | **.877*** | .669† | .724 | <ins>.844</ins> | Raw LLaMA (.877) |
-| HateXplain → HatEval | .655 | **.799*** | .573 | .715 | <ins>.767</ins> | Raw LLaMA (.799) |
+| HatEval → HateXplain | .669 | **.877*** | .669† | .724 | <ins>.844</ins> | LLaMA (.877) |
+| HateXplain → HatEval | .655 | **.799*** | .573 | .715 | <ins>.767</ins> | LLaMA (.799) |
 | Mean | .672 | <ins>.874</ins> | .647 | .778 | .861 | Per-transfer best (.881) |
-| *OLMo teachers: mean over the six transfers (per transfer in Supplementary Table S1)* |  |  |  |  |  |  |
+| *OLMo teachers: mean over the six transfers (per transfer in Table S3)* |  |  |  |  |  |  |
 | OLMo-7B-0724-Instruct | .672 | .873 | .647 | .784 | <ins>.875</ins> | Per-transfer best (.887) |
 | OLMo-1B-0724-Instruct | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.793) |
 
@@ -69,46 +69,46 @@ LaTeX: [`paper/table03_zero_label.tex`](paper/table03_zero_label.tex)
 
 ## Table 4
 
-**Crossover budgets and AUC at 2,000 labels.** Crossover budgets and AUC at 2,000 purchased labels. B× is the first evaluated budget at which any hybrid arm exceeds the raw teacher (first B× column) or the best zero-label policy of Table 3 (second); mean rows give its range over the six transfers, and >2,000 means no crossing within 2,000 labels. Hybrid @2,000 is the AUC of the best evaluated arm, Gain @2,000 its gain over the best zero-label policy (the mean gain is the mean of the per-transfer gains), and the last column names the best arm at 2,000 labels, which need not be the first to cross. The zero-label reference is underlined; bold marks hybrid results above it. Crossings by less than 0.001 (Davidson→HatEval at 400; HatEval→HateXplain at 800; HateXplain→HatEval at 600) become robust at the next budget. Midrules group the two directions of each dataset pair.
+**Crossover budgets and AUC at 2,000 labels.** Crossover budgets and AUC at 2,000 purchased labels. B× is the first evaluated budget at which any hybrid arm exceeds the teacher (first B× column) or the best zero-label policy of Table 3 (second); mean rows give its range over the six transfers, and >2,000 means no crossing within 2,000 labels. Hybrid @2,000 is the AUC of the best evaluated arm, Gain @2,000 its gain over the best zero-label policy (the mean gain is the mean of the per-transfer gains), and the last column names the best arm at 2,000 labels, which need not be the first to cross. The zero-label reference is underlined; bold marks hybrid results above it. Midrules group the two directions of each dataset pair.
 
-| Source → target | Best zero-label | AUC | Raw teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
+| Source → target | Best zero-label | AUC | Teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
 |---|---|---|---|---|---|---|---|
 | *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |  |
-| Davidson → HatEval | Raw LLaMA | <ins>.799</ins> | 400 | 400 | **.871** | **+.072** | LLM distill + JSD |
+| Davidson → HatEval | LLaMA | <ins>.799</ins> | 400 | 400 | **.871** | **+.072** | LLM distill + JSD |
 | HatEval → Davidson | LLM distill | <ins>.967</ins> | 200 | 200 | **.972** | **+.005** | Agreement ST + symmetric KL |
-| Davidson → HateXplain | Raw LLaMA | <ins>.877</ins> | 800 | 800 | **.903** | **+.026** | LLM distill + LLaMA entropy |
+| Davidson → HateXplain | LLaMA | <ins>.877</ins> | 800 | 800 | **.903** | **+.026** | LLM distill + LLaMA entropy |
 | HateXplain → Davidson | LLM distill | <ins>.966</ins> | 200 | 200 | **.971** | **+.005** | LLM distill + JSD |
-| HatEval → HateXplain | Raw LLaMA | <ins>.877</ins> | 800 | 800 | **.899** | **+.022** | LLM distill + LLaMA entropy |
-| HateXplain → HatEval | Raw LLaMA | <ins>.799</ins> | 600 | 600 | **.865** | **+.066** | LLM distill + JSD |
+| HatEval → HateXplain | LLaMA | <ins>.877</ins> | 800 | 800 | **.899** | **+.022** | LLM distill + LLaMA entropy |
+| HateXplain → HatEval | LLaMA | <ins>.799</ins> | 600 | 600 | **.865** | **+.066** | LLM distill + JSD |
 | Mean | Per-transfer best | <ins>.881</ins> | 200–800 | 200–800 | **.914** | **+.033** | — |
-| *OLMo teachers: mean over the six transfers (per transfer in Supplementary Table S2)* |  |  |  |  |  |  |  |
+| *OLMo teachers: mean over the six transfers (per transfer in Table S4)* |  |  |  |  |  |  |  |
 | OLMo-7B-0724-Instruct | Per-transfer best | <ins>.887</ins> | 200–800 | 200–800 | **.912** | **+.025** | — |
 | OLMo-1B-0724-Instruct | Per-transfer best | <ins>.793</ins> | 200 | 200–400 | **.892** | **+.099** | — |
-| *Additional evaluation on the original HatEval (SemEval) test set, LLaMA-3 teacher* |  |  |  |  |  |  |  |
-| Davidson → HatEval | Raw LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .657 | -.106 | LLM distill + JSD |
-| HateXplain → HatEval | Raw LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .683 | -.080 | LLM distill + JSD |
+| *Official HatEval test set (one hybrid arm)* |  |  |  |  |  |  |  |
+| Davidson → HatEval | LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .657 | -.106 | LLM distill + JSD |
+| HateXplain → HatEval | LLaMA | <ins>.763</ins> | >2,000 | >2,000 | .683 | -.080 | LLM distill + JSD |
 
 LaTeX: [`paper/table04_crossover.tex`](paper/table04_crossover.tex)
 
 ## Table 5
 
-**Mean AUC by acquisition rule and budget.** Mean target-test AUC over the six transfers. Single-rule hybrid rows start from LLM distillation; “committee” is the better of JSD and symmetric KL per transfer, and “best evaluated” takes, per transfer and budget, the best arm with either first stage (OLMo: random, JSD, and teacher entropy only; – not run). Label-only buys the same labels without pseudo-supervision and uses no teacher, so its 2,000-label value repeats across columns. Bold: best per column.
+**Mean AUC by acquisition rule and budget.** Mean target-test AUC over six transfers. Single-rule hybrid rows start with LLM distillation. For LLaMA-3, “committee” takes the higher AUC of JSD and symmetric KL per transfer. For OLMo, it uses JSD. At each budget, “best evaluated” averages the highest hybrid AUC for each transfer. For LLaMA-3, this includes hybrids that start with agreement self-training or LLM distillation. OLMo hybrids pair distillation with one of the three rules shown. Dashes mark unevaluated arms. Random hybrid and label-only runs draw examples independently from the same pool at matched budgets. The label-only AUC at 2,000 labels is shared across teachers. Bold marks the best AUC per column.
 
 |  | LLaMA-3 |  |  | OLMo-7B | OLMo-1B |
 |---|---|---|---|---|---|
 | Policy / Budget | 200 | 1,000 | 2,000 | 2,000 | 2,000 |
-| Hybrid (random) | .865 | .882 | .899 | .907 | .888 |
+| Hybrid (random selection) | .865 | .882 | .899 | .907 | .888 |
 | Hybrid (BERT entropy) | .866 | .888 | .902 | – | – |
 | Hybrid (committee) | .863 | .883 | .906 | .910 | .888 |
 | Hybrid (teacher entropy) | .869 | .891 | .905 | .909 | .876 |
 | Hybrid (best evaluated) | **.869** | **.894** | **.914** | **.912** | **.892** |
-| Label-only (random) | .765 | .852 | .891 | .891 | .891 |
+| Label-only (random selection) | .765 | .852 | .891 | .891 | .891 |
 
 LaTeX: [`paper/table05_acquisition.tex`](paper/table05_acquisition.tex)
 
-## Table 6
+## Table S1
 
-**Seed-level variability.** Seed-level variability. Every adaptation run is repeated with seeds 42, 43, and 44; cells give the mean and standard deviation across those runs, and the final column the mean across the six transfers. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. The source model is a single checkpoint per source dataset and the raw teacher score is deterministic, so neither has seed variance. Two BERT-ST cells (HatEval-source transfers) report the unadapted source model, since no target example passed the confidence filter.
+**Seed-level variability.** Seed-level variability. Every adaptation run is repeated with seeds 42, 43, and 44; cells give the mean and standard deviation across those runs, and the final column the mean across the six transfers. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. The source model is a single checkpoint per source dataset and the teacher score is deterministic, so neither has seed variance. Two BERT-ST cells (HatEval-source transfers) report the unadapted source model, since no target example passed the confidence filter.
 
 |  | Davidson→ |  | HatEval→ |  | HateXplain→ |  |  |
 |---|---|---|---|---|---|---|---|
@@ -124,11 +124,11 @@ LaTeX: [`paper/table05_acquisition.tex`](paper/table05_acquisition.tex)
 | Hybrid (symmetric KL) | .869 ±.002 | .875 ±.008 | .972 ±.001 | .878 ±.002 | .970 ±.001 | .860 ±.002 | .904 |
 | Hybrid (LLaMA entropy) | .848 ±.002 | .903 ±.002 | .972 ±.002 | .899 ±.003 | .969 ±.002 | .839 ±.004 | .905 |
 
-LaTeX: [`paper/table06_seed_sd.tex`](paper/table06_seed_sd.tex)
+LaTeX: [`paper/tableS1_seed_sd.tex`](paper/tableS1_seed_sd.tex)
 
-## Table 7
+## Table S2
 
-**Prior-work adaptation baselines.** Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted objective, and seeds (42, 43, and 44). Cells are target-test AUC, mean ± standard deviation across seeds; bold marks the best value per column within each block. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. None of these baselines uses target labels or the LLM signal. The reference rows repeat, from Table 3, our two zero-human-label encoders: JSD-agreement self-training and LLM distillation. Both use no target labels but do use the LLM signal—for example selection and for pseudo-labels, respectively. ‡ Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.
+**Prior-work adaptation baselines.** Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted cross-entropy for classification, and seeds (42, 43, and 44). Cells are target-test AUC, mean ± standard deviation across seeds; bold marks the best value per column within each block. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. None of these baselines uses target labels or the LLM signal. The reference rows repeat, from Table 3, our two zero-human-label encoders: JSD-agreement self-training and LLM distillation. Both use no target labels but do use the LLM signal—for example selection and for pseudo-labels, respectively. ‡ Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.
 
 |  | Davidson→ |  | HatEval→ |  | HateXplain→ |  |  |
 |---|---|---|---|---|---|---|---|
@@ -140,69 +140,21 @@ LaTeX: [`paper/table06_seed_sd.tex`](paper/table06_seed_sd.tex)
 | Agreement ST (ours) | .714 ±.005 | .818 ±.003 | .754 ±.013 | .724 ±.003 | .945 ±.003 | .715 ±.014 | .778 |
 | LLM distillation (ours) | **.771** ±.001 | **.849** ±.002 | **.967** ±.001 | **.844** ±.002 | **.966** ±.001 | **.767** ±.001 | **.861** |
 
-LaTeX: [`paper/table07_prior_work_baselines.tex`](paper/table07_prior_work_baselines.tex)
+LaTeX: [`paper/tableS2_prior_work_baselines.tex`](paper/tableS2_prior_work_baselines.tex)
 
-## Table 8
+## Table S3
 
-**ToxiGen target: zero-human-label policies.** Zero-human-label results on the ToxiGen target (decontaminated split; columns and marks as in Table 3). BERT ST was not run on ToxiGen. The source BERT is the best zero-label policy only with OLMo-1B.
+**OLMo teachers: zero-human-label policies per transfer.** Zero-human-label results per transfer with the OLMo teachers (columns and marks as in Table 3; test in Appendix B). Source BERT and BERT ST do not use the teacher, so they repeat the LLaMA-3 values. For OLMo-1B on HatEval→Davidson and HatEval→HateXplain, the strongest zero-human-label policy is tri-training (Table S2), which uses neither the teacher nor target labels.
 
-| Source → target | Source BERT | Raw teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
-|---|---|---|---|---|---|---|
-| *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |
-| Davidson → ToxiGen | .559 | **.915*** | – | .698 | <ins>.840</ins> | Raw LLaMA (.915) |
-| HatEval → ToxiGen | .739 | **.915*** | – | .739 | <ins>.833</ins> | Raw LLaMA (.915) |
-| HateXplain → ToxiGen | .597 | **.915*** | – | .626 | <ins>.846</ins> | Raw LLaMA (.915) |
-| Mean | .632 | <ins>.915</ins> | – | .688 | .840 | Per-transfer best (.915) |
-| *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |
-| Davidson → ToxiGen | .559 | **.870*** | – | .715 | <ins>.840</ins> | Raw OLMo (.870) |
-| HatEval → ToxiGen | .739 | **.870*** | – | .701 | <ins>.830</ins> | Raw OLMo (.870) |
-| HateXplain → ToxiGen | .597 | **.870*** | – | .633 | <ins>.846</ins> | Raw OLMo (.870) |
-| Mean | .632 | <ins>.870</ins> | – | .683 | .839 | Per-transfer best (.870) |
-| *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |
-| Davidson → ToxiGen | <ins>.559</ins> | .357 | – | **.623** | .358 | Agreement ST (.623) |
-| HatEval → ToxiGen | **.739** | .357 | – | <ins>.562</ins> | .371 | Source BERT (.739) |
-| HateXplain → ToxiGen | **.597** | .357 | – | <ins>.579</ins> | .385* | Source BERT (.597) |
-| Mean | <ins>.632</ins> | .357 | – | .588 | .371 | Per-transfer best (.653) |
-
-LaTeX: [`paper/table08_toxigen_zero_label.tex`](paper/table08_toxigen_zero_label.tex)
-
-## Table 9
-
-**ToxiGen target: paid adaptation.** Paid adaptation on the ToxiGen target (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. >2,000: not reached within 2,000 labels.
-
-| Source → target | Best zero-label | AUC | Raw teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
-|---|---|---|---|---|---|---|---|
-| *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |  |
-| Davidson → ToxiGen | Raw LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .859 | -.056 | LLM distill + LLaMA entropy |
-| HatEval → ToxiGen | Raw LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .859 | -.056 | LLM distill + LLaMA entropy |
-| HateXplain → ToxiGen | Raw LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .868 | -.047 | LLM distill + LLaMA entropy |
-| Mean | Per-transfer best | <ins>.915</ins> | >2,000 | >2,000 | .862 | -.053 | — |
-| *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |  |
-| Davidson → ToxiGen | Raw OLMo | <ins>.870</ins> | >2,000 | >2,000 | .859 | -.011 | LLM distill + OLMo entropy |
-| HatEval → ToxiGen | Raw OLMo | <ins>.870</ins> | >2,000 | >2,000 | .857 | -.013 | LLM distill + OLMo entropy |
-| HateXplain → ToxiGen | Raw OLMo | <ins>.870</ins> | >2,000 | >2,000 | .868 | -.002 | LLM distill + OLMo entropy |
-| Mean | Per-transfer best | <ins>.870</ins> | >2,000 | >2,000 | .861 | -.009 | — |
-| *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |  |
-| Davidson → ToxiGen | Agreement ST | <ins>.623</ins> | 200 | >2,000 | .536 | -.087 | LLM distill + random |
-| HatEval → ToxiGen | Source BERT | <ins>.739</ins> | 200 | >2,000 | .537 | -.202 | LLM distill + random |
-| HateXplain → ToxiGen | Source BERT | <ins>.597</ins> | 200 | >2,000 | .577 | -.020 | LLM distill + random |
-| Mean | Per-transfer best | <ins>.653</ins> | 200 | >2,000 | .550 | -.103 | — |
-
-LaTeX: [`paper/table09_toxigen_paid.tex`](paper/table09_toxigen_paid.tex)
-
-## Table S1
-
-**OLMo teachers: zero-human-label policies per transfer.** Zero-human-label results per transfer with the OLMo teachers (columns and marks as in Table 3; test in Appendix B). Source BERT and BERT ST do not use the teacher, so they repeat the LLaMA-3 values. For OLMo-1B on HatEval→Davidson and HatEval→HateXplain, the strongest zero-human-label policy is tri-training (Table 7), which uses neither the teacher nor target labels.
-
-| Source → target | Source BERT | Raw teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
+| Source → target | Source BERT | Teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
 |---|---|---|---|---|---|---|
 | *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |
-| Davidson → HatEval | .704 | **.820** | .635 | .746 | <ins>.820</ins> | Raw OLMo (.820) |
+| Davidson → HatEval | .704 | **.820** | .635 | .746 | <ins>.820</ins> | OLMo (.820) |
 | HatEval → Davidson | .703 | <ins>.924</ins> | .703† | .770 | **.966*** | LLM distill (.966) |
-| Davidson → HateXplain | .690 | **.875*** | .715 | .807 | <ins>.845</ins> | Raw OLMo (.875) |
+| Davidson → HateXplain | .690 | **.875*** | .715 | .807 | <ins>.845</ins> | OLMo (.875) |
 | HateXplain → Davidson | .612 | .924 | .585 | <ins>.937</ins> | **.965*** | LLM distill (.965) |
-| HatEval → HateXplain | .669 | **.875*** | .669† | .725 | <ins>.840</ins> | Raw OLMo (.875) |
-| HateXplain → HatEval | .655 | **.820*** | .573 | .719 | <ins>.814</ins> | Raw OLMo (.820) |
+| HatEval → HateXplain | .669 | **.875*** | .669† | .725 | <ins>.840</ins> | OLMo (.875) |
+| HateXplain → HatEval | .655 | **.820*** | .573 | .719 | <ins>.814</ins> | OLMo (.820) |
 | Mean | .672 | .873 | .647 | .784 | <ins>.875</ins> | Per-transfer best (.887) |
 | *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |
 | Davidson → HatEval | .704 | .605 | .635 | **.771** | <ins>.747</ins>* | Agreement ST (.771) |
@@ -213,21 +165,21 @@ LaTeX: [`paper/table09_toxigen_paid.tex`](paper/table09_toxigen_paid.tex)
 | HateXplain → HatEval | .655 | .605 | .573 | **.754** | <ins>.731</ins>* | Agreement ST (.754) |
 | Mean | .672 | .654 | .647 | .761 | <ins>.766</ins> | Per-transfer best (.793) |
 
-LaTeX: [`paper/tableS1_olmo_zero_label.tex`](paper/tableS1_olmo_zero_label.tex)
+LaTeX: [`paper/tableS3_olmo_zero_label.tex`](paper/tableS3_olmo_zero_label.tex)
 
-## Table S2
+## Table S4
 
-**OLMo teachers: crossover per transfer.** Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval→HateXplain crossing at 800 clears the reference by less than 0.001 AUC. The gain reaches at least 0.001 AUC at 1,000 labels. For OLMo-1B, tri-training is the reference on the two HatEval-source transfers (Table S1).
+**OLMo teachers: crossover per transfer.** Crossover budgets and AUC at 2,000 labels per transfer with the OLMo teachers (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. With OLMo-7B, the HatEval→HateXplain crossing at 800 clears the reference by less than 0.001 AUC. The gain reaches at least 0.001 AUC at 1,000 labels. For OLMo-1B, tri-training is the reference on the two HatEval-source transfers (Table S3).
 
-| Source → target | Best zero-label | AUC | Raw teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
+| Source → target | Best zero-label | AUC | Teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
 |---|---|---|---|---|---|---|---|
 | *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |  |
-| Davidson → HatEval | Raw OLMo | <ins>.820</ins> | 200 | 200 | **.872** | **+.052** | LLM distill + JSD |
+| Davidson → HatEval | OLMo | <ins>.820</ins> | 200 | 200 | **.872** | **+.052** | LLM distill + JSD |
 | HatEval → Davidson | LLM distill | <ins>.966</ins> | 200 | 200 | **.973** | **+.007** | LLM distill + JSD |
-| Davidson → HateXplain | Raw OLMo | <ins>.875</ins> | 800 | 800 | **.898** | **+.023** | LLM distill + OLMo entropy |
+| Davidson → HateXplain | OLMo | <ins>.875</ins> | 800 | 800 | **.898** | **+.023** | LLM distill + OLMo entropy |
 | HateXplain → Davidson | LLM distill | <ins>.965</ins> | 200 | 200 | **.971** | **+.006** | LLM distill + OLMo entropy |
-| HatEval → HateXplain | Raw OLMo | <ins>.875</ins> | 800 | 800 | **.893** | **+.018** | LLM distill + OLMo entropy |
-| HateXplain → HatEval | Raw OLMo | <ins>.820</ins> | 200 | 200 | **.865** | **+.045** | LLM distill + JSD |
+| HatEval → HateXplain | OLMo | <ins>.875</ins> | 800 | 800 | **.893** | **+.018** | LLM distill + OLMo entropy |
+| HateXplain → HatEval | OLMo | <ins>.820</ins> | 200 | 200 | **.865** | **+.045** | LLM distill + JSD |
 | Mean | Per-transfer best | <ins>.887</ins> | 200–800 | 200–800 | **.912** | **+.025** | — |
 | *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |  |
 | Davidson → HatEval | Agreement ST | <ins>.771</ins> | 200 | 400 | **.843** | **+.072** | LLM distill + random |
@@ -238,4 +190,52 @@ LaTeX: [`paper/tableS1_olmo_zero_label.tex`](paper/tableS1_olmo_zero_label.tex)
 | HateXplain → HatEval | Agreement ST | <ins>.754</ins> | 200 | 400 | **.822** | **+.068** | LLM distill + random |
 | Mean | Per-transfer best | <ins>.793</ins> | 200 | 200–400 | **.892** | **+.099** | — |
 
-LaTeX: [`paper/tableS2_olmo_crossover.tex`](paper/tableS2_olmo_crossover.tex)
+LaTeX: [`paper/tableS4_olmo_crossover.tex`](paper/tableS4_olmo_crossover.tex)
+
+## Table S5
+
+**ToxiGen target: zero-human-label policies.** Zero-human-label results on the ToxiGen target (decontaminated split; columns and marks as in Table 3). BERT ST was not run on ToxiGen. The source BERT is the best zero-label policy only with OLMo-1B. \protect\newline * Higher of the teacher and distilled BERT AUCs when the difference is significant after Holm correction across the three ToxiGen transfers (p<0.05).
+
+| Source → target | Source BERT | Teacher | BERT ST | Agreement ST | LLM distill | Best zero-label policy |
+|---|---|---|---|---|---|---|
+| *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |
+| Davidson → ToxiGen | .559 | **.915*** | – | .698 | <ins>.840</ins> | LLaMA (.915) |
+| HatEval → ToxiGen | .739 | **.915*** | – | .739 | <ins>.833</ins> | LLaMA (.915) |
+| HateXplain → ToxiGen | .597 | **.915*** | – | .626 | <ins>.846</ins> | LLaMA (.915) |
+| Mean | .632 | <ins>.915</ins> | – | .688 | .840 | Per-transfer best (.915) |
+| *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |
+| Davidson → ToxiGen | .559 | **.870*** | – | .715 | <ins>.840</ins> | OLMo (.870) |
+| HatEval → ToxiGen | .739 | **.870*** | – | .701 | <ins>.830</ins> | OLMo (.870) |
+| HateXplain → ToxiGen | .597 | **.870*** | – | .633 | <ins>.846</ins> | OLMo (.870) |
+| Mean | .632 | <ins>.870</ins> | – | .683 | .839 | Per-transfer best (.870) |
+| *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |
+| Davidson → ToxiGen | <ins>.559</ins> | .357 | – | **.623** | .358 | Agreement ST (.623) |
+| HatEval → ToxiGen | **.739** | .357 | – | <ins>.562</ins> | .371 | Source BERT (.739) |
+| HateXplain → ToxiGen | **.597** | .357 | – | <ins>.579</ins> | .385* | Source BERT (.597) |
+| Mean | <ins>.632</ins> | .357 | – | .588 | .371 | Per-transfer best (.653) |
+
+LaTeX: [`paper/tableS5_toxigen_zero_label.tex`](paper/tableS5_toxigen_zero_label.tex)
+
+## Table S6
+
+**ToxiGen target: paid adaptation.** Paid adaptation on the ToxiGen target (columns as in Table 4). The hybrid arms are LLM distillation followed by JSD, random, or teacher-entropy purchases. >2,000: not reached within 2,000 labels.
+
+| Source → target | Best zero-label | AUC | Teacher B× | Best zero-label B× | Hybrid @2,000 | Gain @2,000 | Best @2,000 arm |
+|---|---|---|---|---|---|---|---|
+| *LLaMA-3-8B-Instruct teacher* |  |  |  |  |  |  |  |
+| Davidson → ToxiGen | LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .859 | -.056 | LLM distill + LLaMA entropy |
+| HatEval → ToxiGen | LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .859 | -.056 | LLM distill + LLaMA entropy |
+| HateXplain → ToxiGen | LLaMA | <ins>.915</ins> | >2,000 | >2,000 | .868 | -.047 | LLM distill + LLaMA entropy |
+| Mean | Per-transfer best | <ins>.915</ins> | >2,000 | >2,000 | .862 | -.053 | — |
+| *OLMo-7B-0724-Instruct teacher* |  |  |  |  |  |  |  |
+| Davidson → ToxiGen | OLMo | <ins>.870</ins> | >2,000 | >2,000 | .859 | -.011 | LLM distill + OLMo entropy |
+| HatEval → ToxiGen | OLMo | <ins>.870</ins> | >2,000 | >2,000 | .857 | -.013 | LLM distill + OLMo entropy |
+| HateXplain → ToxiGen | OLMo | <ins>.870</ins> | >2,000 | >2,000 | .868 | -.002 | LLM distill + OLMo entropy |
+| Mean | Per-transfer best | <ins>.870</ins> | >2,000 | >2,000 | .861 | -.009 | — |
+| *OLMo-1B-0724-Instruct teacher* |  |  |  |  |  |  |  |
+| Davidson → ToxiGen | Agreement ST | <ins>.623</ins> | 200 | >2,000 | .536 | -.087 | LLM distill + random |
+| HatEval → ToxiGen | Source BERT | <ins>.739</ins> | 200 | >2,000 | .537 | -.202 | LLM distill + random |
+| HateXplain → ToxiGen | Source BERT | <ins>.597</ins> | 200 | >2,000 | .577 | -.020 | LLM distill + random |
+| Mean | Per-transfer best | <ins>.653</ins> | 200 | >2,000 | .550 | -.103 | — |
+
+LaTeX: [`paper/tableS6_toxigen_paid.tex`](paper/tableS6_toxigen_paid.tex)

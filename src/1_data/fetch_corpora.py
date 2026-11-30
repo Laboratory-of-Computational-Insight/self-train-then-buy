@@ -5,8 +5,7 @@
 
   Davidson et al. (2017)   GitHub t-davidson/hate-speech-and-offensive-language, data/labeled_data.csv
   HateXplain               GitHub hate-alert/HateXplain, Data/dataset.json
-  ToxiGen (annotated)      Hugging Face toxigen/toxigen-data, revision ea082a89. The dataset is gated:
-                           accept its terms on the Hub and run `huggingface-cli login` first.
+  ToxiGen (annotated)      Hugging Face toxigen/toxigen-data, revision ea082a89 (no login needed).
   HatEval (SemEval-2019 Task 5, English)
                            Not downloadable here; its usage agreement does not allow redistribution.
                            Request it from the task organizers and copy hateval2019_en_train.csv,
@@ -72,9 +71,10 @@ def main():
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copyfile(p, dst)
             report(dst, want)
-    except Exception as e:  # gated dataset, no login, or no network
+    except Exception as e:  # no network, or the Hub asks for terms
         print(f'  SKIPPED ToxiGen ({type(e).__name__}: {e}).\n'
-              f'  Accept the terms at https://huggingface.co/datasets/{repo}, run `huggingface-cli login`, retry.')
+              f'  Check the network; if the Hub asks for terms, accept them at https://huggingface.co/datasets/{repo}, '
+              f'run `huggingface-cli login`, and retry.')
 
     missing = [fn for fn in HATEVAL if not os.path.exists(os.path.join(ROOT, 'hateval', fn))]
     if missing:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""App. C numbers for the ToxiGen target, from the shipped files.
+"""Sec. 5.5 and App. D numbers for the ToxiGen target, from the shipped files.
 
   counts       data/textfree/toxigen_clean_split.csv (Dolma flag per annotated text)
   teacher AUC  raw teacher q(x) on the 880 clean test texts, with a 95% percentile bootstrap interval

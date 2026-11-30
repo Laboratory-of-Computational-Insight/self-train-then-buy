@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table*}[b]
 \centering
 \small
 \begin{tabular}{lrrrrrrr}
@@ -16,6 +16,6 @@ Agreement ST (ours) & .714\,{\tiny$\pm$.005} & .818\,{\tiny$\pm$.003} & .754\,{\
 LLM distillation (ours) & \textbf{.771}\,{\tiny$\pm$.001} & \textbf{.849}\,{\tiny$\pm$.002} & \textbf{.967}\,{\tiny$\pm$.001} & \textbf{.844}\,{\tiny$\pm$.002} & \textbf{.966}\,{\tiny$\pm$.001} & \textbf{.767}\,{\tiny$\pm$.001} & \textbf{.861} \\
 \bottomrule
 \end{tabular}
-\caption{Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted objective, and seeds (42, 43, and 44). Cells are target-test AUC, mean\,$\pm$\,standard deviation across seeds; bold marks the best value per column within each block. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. None of these baselines uses target labels or the LLM signal. The reference rows repeat, from Table~\ref{tab:free-results}, our two zero-human-label encoders: JSD-agreement self-training and LLM distillation. Both use no target labels but do use the LLM signal---for example selection and for pseudo-labels, respectively. $^{\ddagger}$ Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.}
+\caption{Prior-work unsupervised adaptation baselines, run in our harness on our splits with the same encoder, class-weighted cross-entropy for classification, and seeds (42, 43, and 44). Cells are target-test AUC, mean\,$\pm$\,standard deviation across seeds; bold marks the best value per column within each block. HatE, HateX, and Dav abbreviate HatEval, HateXplain, and Davidson. None of these baselines uses target labels or the LLM signal. The reference rows repeat, from Table~\ref{tab:free-results}, our two zero-human-label encoders: JSD-agreement self-training and LLM distillation. Both use no target labels but do use the LLM signal---for example selection and for pseudo-labels, respectively. $^{\ddagger}$ Multi-source pooling is leave-one-dataset-out: it trains on the two corpora other than the target, so its value depends only on the target and is identical for both transfers into that target.}
 \label{tab:app-baselines}
 \end{table*}
